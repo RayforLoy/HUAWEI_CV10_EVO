@@ -7,9 +7,9 @@
 
 把发布包里的三个最新版 APK 传到手机，逐个点击安装：
 
-1. **runtime_broker-dev-debug.apk** — Khronos OpenXR Runtime Broker（必需）
-2. **Monado-CV10-v0.1.4-rc.4-lc700x-arm64.apk** — Monado CV10 运行时（必需）
-3. **Wolvic-1.11-aosp-arm64-debug.apk** — Wolvic VR 浏览器（最新版本）
+1. **runtime_broker-1.0.0-release.apk** — Khronos OpenXR Runtime Broker（必需）
+2. **Monado-CV10-v0.1.4-rc.4-release.apk** — Monado CV10 运行时（必需，正式签名）
+3. **Wolvic-1.11-aosp-release.apk** — Wolvic VR 浏览器（最新版本，正式签名）
 
 如果手机上装过其他版本的 Wolvic 或运行时，先卸载再装，否则会因签名不同安装失败。
 
@@ -30,7 +30,7 @@
 
 ## 四、安装并打开 Wolvic
 
-1. 安装 **Wolvic-1.11-aosp-arm64-debug.apk**（若已有旧版 Wolvic，先卸载）。
+1. 安装 **Wolvic-1.11-aosp-release.apk**（若已有旧版 Wolvic，先卸载）。
 2. 在手机桌面打开 **Wolvic (Dev)**。首次启动时按屏幕提示完成初始化与权限允许。
 3. 在 Wolvic 地址栏输入 WebXR 网页，例如 `https://immersiveweb.dev/`，打开页面。
 4. 页面上出现 **Enter VR** / **VR** 按钮时点击，进入沉浸模式。
