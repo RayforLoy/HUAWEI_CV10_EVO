@@ -23,7 +23,7 @@ git clone --branch main https://github.com/RayforLoy/HUAWEI_CV10_EVO.git
 
 进入仓库后运行 `git submodule update --init --recursive`。仅检出源码时，可在运行前为当前终端设置 `GIT_LFS_SKIP_SMUDGE=1`，跳过 Pocket XR 的历史 Play 发布附件。
 
-rc.5 的「设备」页引导安装 Broker、检查运行时和 USB 授权。「应用」页提供本机 XR 应用与离线 3D 启动器。「设置 → 显示与画质」提供刷新率、超分辨率和 55–80 mm 软件瞳距，瞳距默认 63 mm。此次通过 Android 静态构建、主机单测、APK 签名与 16 KB 对齐检查，以及 Windows 接收端协议自检。rc.5 的镜片、呈现频率、触感与串流输入待实机复验。PiliPlus 和 Pocket XR 配套发布复用上一轮的源码及 APK。[历史光学与瞳距实测](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.4-rc.5/history/fold7-oem-optics.md)
+rc.5 的「设备」页引导安装 Broker、检查运行时和 USB 授权。「应用」页提供本机 XR 应用与离线 3D 启动器。「设置 → 显示与画质」提供刷新率、超分辨率和 55–80 mm 软件瞳距，瞳距默认 63 mm。rc.5 已通过 Android 静态构建、主机单测、APK 签名与 16 KB 对齐检查，以及 Windows 接收端协议自检。发布页上的修正版解决了 Fold7 的首页启动闪退，并通过两次实机冷启动。rc.5 的镜片、呈现频率、触感与串流输入待实机复验。PiliPlus 和 Pocket XR 配套发布复用上一轮的源码及 APK。[历史光学与瞳距实测](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.4-rc.5/history/fold7-oem-optics.md)
 
 [整合版实测与原厂实现对照计划](docs/cv10-unified-runtime.md) · [2026-11-27 夜间维护交接](docs/cv10-maintenance-20261127.md)
 
