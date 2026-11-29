@@ -2,7 +2,7 @@
 
 项目目标是在 Galaxy Z Fold7 上运行标准 OpenXR 应用，由 HUAWEI VR Glass CV10 显示独立双目画面并提供头部 3DoF。Fold7 上未经修改的 Khronos `hello_xr` 已通过双眼镜片实拍、立体视差和眼镜姿态验证。当前使用定制运行时 **Monado CV10**。
 
-[Monado CV10 v0.1.4-rc.7](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.7) · [rc.5 整套发布与校验](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/cv10-fold7-20261129.1) · [稳定版 v0.1.3](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.3) · [Windows 连接线工具（主项目 v0.1.1）](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/v0.1.1) · [协作指南](AGENTS.md)
+[Monado CV10 v0.1.4-rc.8](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.8) · [rc.5 整套发布与校验](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/cv10-fold7-20261129.1) · [稳定版 v0.1.3](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.3) · [Windows 连接线工具（主项目 v0.1.1）](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/v0.1.1) · [协作指南](AGENTS.md)
 
 [手机触摸板、CF20 双手输入与 Fold7 实测](docs/fold7-dual-controller.md) · [Fold7 现阶段交接与复现实验](docs/cv10-company-handoff-20261128.md) · [实验 APK、工具和数据](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/cv10-handoff-2026-11-28)
 
@@ -10,7 +10,7 @@
 
 | 项目 | 源码及构建 | 安装包 |
 | --- | --- | --- |
-| Monado CV10 运行时 | [源码及构建说明](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.4-rc.7/README.md)，本地位于 `ports/Monado_CV10` | 在 Broker 选择 **Monado CV10**（`org.cv10.monado.out_of_process.launcher_preview`）。[rc.7 ARM64 APK、配套工具与校验值](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.7) |
+| Monado CV10 运行时 | [源码及构建说明](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.4-rc.8/README.md)，本地位于 `ports/Monado_CV10` | 在 Broker 选择 **Monado CV10**（`org.cv10.monado.out_of_process.launcher_preview`）。[rc.8 ARM64 APK、配套工具与校验值](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.8) |
 | PiliPlus Monado 播放器 | [配套版本源码](https://github.com/RayforLoy/piliplus_monado/tree/cv10-monado-rc5-20261129)，本地位于 `ports/piliplus_monado` | [PiliPlus ARM64 APK 与 SHA-256](https://github.com/RayforLoy/piliplus_monado/releases/tag/cv10-monado-rc5-20261129) |
 | Pocket XR CV10 | [构建和显示接入](https://github.com/RayforLoy/pocket-xr-cv10/blob/cv10-v1.6.33-monado-rc5/docs/CV10.md)，本地位于 `ports/pocket-xr-cv10` | [CV10 Spatial Desk ARM64 APK 与 SHA-256](https://github.com/RayforLoy/pocket-xr-cv10/releases/tag/cv10-v1.6.33-monado-rc5) |
 | Moonlight XR CV10 串流客户端 | [源码补丁、构建及实机记录](ports/moonlight-xr/README.md) | 构建 `nonRootRelease` 的 arm64-v8a APK。正常退出及重进已使用带卸载修复的 Monado 预览包验证 |
@@ -23,6 +23,8 @@ git clone --branch main https://github.com/RayforLoy/HUAWEI_CV10_EVO.git
 
 进入仓库后运行 `git submodule update --init --recursive`。仅检出源码时，可在运行前为当前终端设置 `GIT_LFS_SKIP_SMUDGE=1`，跳过 Pocket XR 的历史 Play 发布附件。
 
+rc.8 的 3D 启动器通过标准 OpenXR Actions 获取左右手指向、确认与返回，并通过 OpenXR 渲染模型扩展显示内置手机模型及已导入的 CF20 模型。手机指针沿机身长轴指向顶边。[启动器与手柄说明](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.4-rc.8/README.md) · [Fold7 原厂线黑屏对照](docs/device-openxr-check.md#11-月-29-日再次复现)
+
 rc.7 默认开启 CF20 的 300 Hz 姿态插值和一帧缓冲，卡尔曼滤波和姿态预测默认关闭。诊断构建使用同样的设置在 Fold7 上与原版 Hello XR 复测，连续运动中应用收到的 CF20 重复姿态从 26.1% 降至 0/632，相对手机的姿态滞后由约 27 ms 增至 33 ms。佩戴测试反馈更流畅，延迟增量可接受。正式包还加入眼镜亮度调节、手机握持姿态修正和浮动摇杆。[设置与实测说明](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.4-rc.7/README.md)
 
 rc.6 在「设备」首页加入刷新率、悬浮窗授权和原装线固件更新入口，并更新应用图标。「设置 → 输入」提供可点选的 CF20 正面按键图，以及可以在全屏预览中拖动和缩放控件的手机手柄布局编辑器。原装线更新内置五个 VL105 固件镜像。rc.6 已通过主机构建、APK 签名和固件写入与回滚模拟，实际刷线及 Fold7 显示和输入仍待实测。[原装线固件对照](docs/cable-c9536-pin-c.md)
@@ -31,7 +33,7 @@ rc.5 的「设备」页引导安装 Broker、检查运行时和 USB 授权。「
 
 [整合版实测与原厂实现对照计划](docs/cv10-unified-runtime.md) · [2026-11-27 夜间维护交接](docs/cv10-maintenance-20261127.md)
 
-当前源码的原厂交互适配、中心超分辨率和增强渲染设置见以下文档。[Monado CV10 使用说明](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.4-rc.7/README.md) · [原厂渲染对照](docs/cv10-oem-rendering.md) · [原厂手机与 CF20 切换](controller/oem-controller-switching.md) · [Fold7 已知问题](docs/fold7-openxr-known-issues.md)
+当前源码的原厂交互适配、中心超分辨率和增强渲染设置见以下文档。[Monado CV10 使用说明](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.4-rc.8/README.md) · [原厂渲染对照](docs/cv10-oem-rendering.md) · [原厂手机与 CF20 切换](controller/oem-controller-switching.md) · [Fold7 已知问题](docs/fold7-openxr-known-issues.md)
 
 ## 各会话进度 · 2026-11-26
 

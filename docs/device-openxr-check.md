@@ -18,6 +18,22 @@
 
 ### 原厂线重接时的黑屏
 
+#### 11 月 29 日再次复现
+
+Galaxy Z Fold7 接原厂线，线盒回读版本字段为 `0C095306`。Monado CV10 Preview 使用 rc.7 指向修复测试构建 `dd0b260`，APK SHA-256 为 `ff2d123c4c3c7b270656eb0bc5b799e692c98efa9ba95228c278fc04f6ce5a5d`。Fold7 主屏为 120 Hz，系统报告外显 `HUAWEIAV03` 为 3200×1600、90 Hz，逻辑 ID 23。
+
+| 对照 | Fold7 外显截图 | 右镜实拍 |
+| --- | --- | --- |
+| PiliPlus 前台，OpenXR 会话为 `FOCUSED` | 有双目画面 | 黑 |
+| 退出 PiliPlus，回到 Android 桌面 | 有镜像桌面 | 黑 |
+| 原版 Khronos OpenGLES Hello XR，OpenXR 会话为 `FOCUSED` | 有双眼蓝块 | 黑 |
+| 关闭再复位外显电源，随后单独禁用再启用该外显 | Android 报告外显恢复开启 | 黑 |
+| 保持手机端和供电，拔下眼镜端约 5 秒再接回 | 外显重新枚举为逻辑 ID 24 | 同一个 Hello XR 会话恢复蓝块，重开 PiliPlus 后也有画面 |
+
+重接前已有开屏 `OK`，眼镜 IMU 有效数据约 1,000 样本/秒。重接后 Hello XR 保持 PID 3704，15:08:22 回到 `FOCUSED`，驱动确认手机来源并再次收到开屏 `OK`。首个有效 IMU 样本的设备时钟为约 10.5 秒，重接前记录为约 889.8 秒。应用切换及外显电源复位复现了同一症状。故障范围缩小到 Fold7 的显示输出、原厂线和头显之间，具体触发条件仍待定位。此轮光学验证仅覆盖右镜。[黑屏时的外显截图](../research/evidence/fold7-cv10-blackout-20261129-hello-external.png) · [重接前右镜](../research/evidence/fold7-cv10-blackout-20261129-hello-right.jpg) · [重接后右镜](../research/evidence/fold7-cv10-blackout-20261129-reattach-right.jpg) · [重接日志](../research/evidence/fold7-cv10-blackout-20261129-reattach.log.txt)
+
+#### 11 月 26 日对照
+
 11 月 26 日 17:07，Fold7 正确识别原厂线、确认手机来源并收到开屏应答。眼镜 IMU 持续输出，Android 外显截图有双目方块，图层呈现约 90 次/秒，右镜片仍黑。单独重发开屏、头显关屏再开屏、重写已读回的亮度档位 4、手机外显断电再恢复，以及重启两个应用，都没有恢复这次坏状态。
 
 手机软件重置 USB 时，音频和头显控制接口重新使用同一对总线地址，外显仍为 73，眼镜的 IMU 时钟也连续递增。旧运行时凭 Android USB 设备 ID 去重，重新取得 HID 权限后跳过了 PCUI 初始化。新版改为在成功重开 HID 时重新识别原厂线、检查手机来源并开屏。用相同的软件重置验证，17:35:35.134 重开 HID，17:35:35.182 再次收到开屏应答。该次镜片仍黑，表明现场还有需单独恢复的视频或头显状态。
