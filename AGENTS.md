@@ -19,9 +19,9 @@ git -C ports/Monado_CV10 describe --tags --always
 
 ## 在新电脑上复现
 
-- **直接安装**　下载 Monado CV10 v0.1.4-rc.6 的 arm64-v8a APK，用 `Get-FileHash <文件> -Algorithm SHA256` 与发布页核对。覆盖安装已有运行时需要相同签名。[rc.6 预发布](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.6) · [v0.1.3 稳定版](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.3) · [Windows x64 连接线工具](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/v0.1.1)
+- **直接安装**　下载 Monado CV10 v0.1.4-rc.7 的 arm64-v8a APK，用 `Get-FileHash <文件> -Algorithm SHA256` 与发布页核对。覆盖安装已有运行时需要相同签名。[rc.7 预发布](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.7) · [v0.1.3 稳定版](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.3) · [Windows x64 连接线工具](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/v0.1.1)
 - **验证整合功能**　通过「设备」页选择 Broker 中的 **Monado CV10**，授权 USB 并检查外显。rc.5 修正版在 Fold7 上通过两次首页冷启动，rc.6 待实测。启动器、Pocket XR 外显、CF20、6DoF 套件和软件瞳距均在整合 APK 中。[历史整合验收与原厂对照](docs/cv10-unified-runtime.md)
-- **构建 Monado**　更新干净工作树后运行 `git submodule update --init --recursive`。历史补丁和验证记录位于 `ports/Monado_CV10/history/`。[rc.6 构建说明](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.4-rc.6/README.md)
+- **构建 Monado**　更新干净工作树后运行 `git submodule update --init --recursive`。历史补丁和验证记录位于 `ports/Monado_CV10/history/`。[rc.7 构建说明](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.4-rc.7/README.md)
 - **移植其他应用**　可复用仓库内的 [OpenXR 移植流程](.agents/skills/cv10-openxr-port/SKILL.md)。[Globalka](ports/globalka/README.md) 已实测手机和 Windows 桌面投屏。[配套 PiliPlus](https://github.com/RayforLoy/piliplus_monado/releases/tag/cv10-monado-rc5-20261129)沿用上一轮 APK。前一双手柄版在 Fold7 眼镜内通过手机与 CF20 的选择、模型和回正测试。
 - **本地资料**：`.research/` 是本机构建、日志和厂商样本的工作目录，`resources/` 为 Git 忽略的临时收件目录，整理后保持为空。固件与烧录工具、文档、APK 附件和其余工具按 [README 归档规则](README.md#资料归档与发布规则)存放。新电脑上需另外准备所需上游源码、SDK 或样本；目录名和 ADB 序列号以当前机器为准。
 
