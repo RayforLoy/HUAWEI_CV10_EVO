@@ -21,6 +21,7 @@
             <nav class="site-nav" aria-label="站点导航">
                 <a href="#configure">配置教程</a>
                 <a href="#troubleshooting">连接排障</a>
+                <a href="#cable-firmware">线盒工具</a>
                 <a class="repo-link" href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/tree/main">GitHub<span class="repo-label"> 源码</span></a>
             </nav>
         </div>
@@ -34,7 +35,7 @@
                 <p class="hero-description">选好手机和接线方式，跟着向导安装 Monado CV10、授权眼镜，并验证双眼出图和头部追踪。</p>
                 <div class="hero-actions">
                     <a class="button primary" href="#configure">开始配置</a>
-                    <a class="button light" href="https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.10">查看运行时下载</a>
+                    <a class="button light" href="https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.11">查看运行时下载</a>
                 </div>
             </div>
             <figure class="hero-visual">
@@ -147,8 +148,8 @@
                         <p class="panel-intro">把这三个 APK 装到手机上，按 Android 提示允许当前安装来源。</p>
                         <ul class="download-list">
                             <li>
-                                <div><strong>Monado CV10</strong><span>v0.1.4-rc.10 · ARM64 完整版</span></div>
-                                <a class="button small light" href="https://github.com/RayforLoy/Monado_CV10/releases/download/v0.1.4-rc.10/Monado-CV10-0.1.4-rc.10-arm64-v8a.apk" aria-label="下载 Monado CV10 APK">下载 APK</a>
+                                <div><strong>Monado CV10</strong><span>v0.1.4-rc.11 · ARM64 完整版</span></div>
+                                <a class="button small light" href="https://github.com/RayforLoy/Monado_CV10/releases/download/v0.1.4-rc.11/Monado-CV10-0.1.4-rc.11-arm64-v8a.apk" aria-label="下载 Monado CV10 APK">下载 APK</a>
                             </li>
                             <li>
                                 <div><strong>OpenXR Runtime Broker</strong><span>Khronos · 选择当前运行时</span></div>
@@ -161,7 +162,7 @@
                         </ul>
                         <p class="field-note link-row">
                             <a href="https://github.com/RayforLoy/Monado_CV10/releases">运行时发布历史</a>
-                            <a href="https://github.com/RayforLoy/Monado_CV10/releases/download/v0.1.4-rc.10/SHA256SUMS">下载校验值</a>
+                            <a href="https://github.com/RayforLoy/Monado_CV10/releases/download/v0.1.4-rc.11/SHA256SUMS">下载校验值</a>
                             <a href="https://play.google.com/store/apps/details?id=org.khronos.openxr.runtime_broker">Broker 的 Play 商店页面</a>
                         </p>
                         <div class="checks" data-enhanced hidden>
@@ -178,14 +179,14 @@
                             </li>
                             <li>
                                 <h4>在 Broker 选择 Monado CV10</h4>
-                                <p>从 Monado「设备」页进入 Broker 的 <b>Installed Runtimes</b>，选择 <b>Monado CV10</b>。rc.10 预览版包名为 <code>org.cv10.monado.out_of_process.launcher_preview</code>。</p>
+                                <p>从 Monado「设备」页进入 Broker 的 <b>Installed Runtimes</b>，选择 <b>Monado CV10</b>。预览版包名为 <code>org.cv10.monado.out_of_process.launcher_preview</code>。</p>
                             </li>
                             <li>
                                 <h4>允许眼镜 USB 访问</h4>
                                 <p>回到「设备」页，允许访问 <b>HUAWEI GLASS HID</b>。分别查看「USB · 已授权」和「CV10 协商输出」。</p>
                             </li>
                         </ol>
-                        <p class="notice">rc.10 全新安装首次打开会检查 Android、Vulkan、USB、DP 与 Broker。以后需要复查时打开「设置 → 诊断 → CV10 兼容性检查」。</p>
+                        <p class="notice">全新安装首次打开会检查 Android、Vulkan、USB、DP 与 Broker。以后需要复查时打开「设置 → 诊断 → CV10 兼容性检查」。</p>
                         <div class="checks" data-enhanced hidden>
                             <label><input type="checkbox" data-check="runtime"> Broker 当前选择 Monado CV10</label>
                             <label><input type="checkbox" data-check="usb"> Monado「设备」页显示 USB 已授权</label>
@@ -246,7 +247,7 @@
                     <summary>系统显示有 90 Hz，镜片一直黑</summary>
                     <div class="faq-content">
                         <p>检查佩戴感应窗是否被正确触发，并在 Broker 确认选中了 Monado CV10。使用原厂线时可保留手机端与辅助供电，拔下眼镜端约 5 秒后接回，按提示重新允许 USB，再启动样例。用实际镜片画面确认恢复。</p>
-                        <p>若黑屏只出现在应用第一次打开，记录手机型号、运行时版本、接线、协议输出和重开后是否恢复。<a href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/blob/main/docs/fold7-rc10-handoff-20261201.md#fold7-实测">rc.10 实测记录</a></p>
+                        <p>rc.11 已修复首次启动时外显窗口可能超时的问题。升级后先接眼镜，再打开原版 <code>hello_xr</code>。如果仍黑屏，记录机型、接法、协商输出和镜片状态。<a href="https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.11">rc.11 发布说明</a></p>
                     </div>
                 </details>
                 <details>
@@ -258,7 +259,7 @@
                 <details>
                     <summary>画面能亮，转头仍有拖影</summary>
                     <div class="faq-content">
-                        <p>区分眼镜协商模式和实际呈现频率。Fold7 曾在外显协商 90 Hz 时只实呈约 60 帧/秒。已确认双眼出图后，可在 Monado「设备 → 系统服务」设置 Fold7 高刷。rc.10 的会话高刷在进入和退出时使用 Shizuku，会话期间由 Android 保持设置。</p>
+                        <p>区分眼镜协商模式和实际呈现频率。Fold7 曾在外显协商 90 Hz 时只实呈约 60 帧/秒。已确认双眼出图后，可在 Monado「设备 → 系统服务」设置 Fold7 高刷。会话高刷在进入和退出时使用 Shizuku，会话期间由 Android 保持设置。</p>
                         <p><a href="https://github.com/RikkaApps/Shizuku/releases">Shizuku 发布页</a> · <a href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/blob/main/docs/fold7-openxr-known-issues.md">呈现频率与排查记录</a></p>
                     </div>
                 </details>
@@ -271,14 +272,58 @@
             </div>
         </section>
 
+        <section id="cable-firmware" class="firmware-section" aria-labelledby="firmware-title">
+            <div class="section-heading">
+                <h2 id="firmware-title">原厂线固件与升级工具</h2>
+                <p>适用于华为 VR Glass CV10 原厂手机线的 VL105 线盒。升级前先保存这根线自己的固件备份。</p>
+            </div>
+            <div class="firmware-grid">
+                <div class="firmware-panel">
+                    <h3>工具与镜像下载</h3>
+                    <ul class="download-list">
+                        <li>
+                            <div><strong>Windows x64 线盒升级工具</strong><span>导出、预检、烧录及完整回读</span></div>
+                            <a class="button small light" href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/download/cv10-fold7-20261201.1/CV10-Cable-Tool.exe" aria-label="下载 Windows 线盒升级工具 EXE">下载 EXE</a>
+                        </li>
+                        <li>
+                            <div><strong>Android 线盒工具 v1.2</strong><span>用手机读出、备份和更新原厂线</span></div>
+                            <a class="button small light" href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/download/cv10-fold7-20261201.1/CV10-Cable-Tool-Android-v1.2.apk" aria-label="下载 Android 线盒工具 APK">下载 APK</a>
+                        </li>
+                        <li>
+                            <div><strong>C9.53.6 3 A Pin C 版</strong><span>社区修改版 · CRC A5CB · 主机需支持 DP Pin C</span></div>
+                            <a class="button small light" href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/download/cv10-fold7-20261201.1/CV10-cable-C9.53.6-Pin-C.bin" aria-label="下载 C9.53.6 Pin C 固件">下载 BIN</a>
+                        </li>
+                        <li>
+                            <div><strong>C9.53.6 原版参考镜像</strong><span>线盒导出样本 · CRC D0DB</span></div>
+                            <a class="button small light" href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/download/cv10-fold7-20261201.1/CV10-cable-C9.53.6-stock.bin" aria-label="下载 C9.53.6 原版参考镜像">下载 BIN</a>
+                        </li>
+                    </ul>
+                    <p class="field-note link-row">
+                        <a href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/download/cv10-fold7-20261201.1/SHA256SUMS.txt">下载 SHA-256 校验值</a>
+                        <a href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/blob/main/docs/firmware-update.md#vl105-线缆镜像">查看固件索引</a>
+                    </p>
+                </div>
+                <div class="firmware-panel firmware-instructions">
+                    <h3>在 Windows 上更新</h3>
+                    <ol class="instruction-list">
+                        <li><h4>接线盒并备份</h4><p>拔下眼镜端，把标有「连接手机」的一端插入 Windows 电脑。在工具中选择「导出固件」，保存原镜像。</p></li>
+                        <li><h4>核对镜像和预检</h4><p>核对所选 BIN 的 SHA-256，点「烧录固件」。检查预检给出的当前版本、目标版本和备份路径后再确认。</p></li>
+                        <li><h4>等待完整回读并复测</h4><p>保持连接和供电稳定，等待工具显示完整校验通过。重新连接眼镜并检查画面和头动。回刷时优先使用本线备份。</p></li>
+                    </ol>
+                    <p class="notice">Pin C 版搭配支持 5 V / 3 A 固定档的 PD 电源。接回手机时，先给线盒接辅助供电，再接已解锁的手机。</p>
+                    <a class="field-note" href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/blob/main/docs/cable.md#windows-图形工具">查看 Windows 工具完整说明</a>
+                </div>
+            </div>
+        </section>
+
         <section class="after-setup" aria-labelledby="after-setup-title">
             <div>
                 <h2 id="after-setup-title">点亮后可以试这些应用</h2>
                 <p>沿用 Broker 中的 Monado CV10 选择。</p>
             </div>
             <div class="app-links">
-                <a href="https://github.com/RayforLoy/piliplus_monado/releases/tag/cv10-monado-rc5-20261129"><strong>PiliPlus Monado</strong><span>头显内选片和播放</span></a>
-                <a href="https://github.com/RayforLoy/pocket-xr-cv10/releases/tag/cv10-v1.6.33-monado-rc5"><strong>CV10 Spatial Desk</strong><span>Pocket XR 空间桌面</span></a>
+                <a href="https://github.com/RayforLoy/piliplus_monado/releases/tag/cv10-monado-rc6-20261201"><strong>PiliPlus Monado RC6</strong><span>Android 10–14 或 Android 15+ · 头显视频</span></a>
+                <a href="https://github.com/RayforLoy/pocket-xr-cv10/releases/tag/cv10-v1.6.33-monado-rc5"><strong>CV10 Spatial Desk 1.6.33</strong><span>Pocket XR 空间桌面</span></a>
             </div>
         </section>
     </main>
@@ -288,7 +333,8 @@
             <span>HUAWEI CV10 EVO</span>
             <div>
                 <a href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/blob/main/README.md">项目文档</a>
-                <a href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/blob/main/docs/firmware-update.md">原厂线固件</a>
+                <a href="#cable-firmware">原厂线固件</a>
+                <a href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/cv10-fold7-20261201.1">全套下载</a>
                 <a href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/issues">反馈问题</a>
             </div>
         </div>

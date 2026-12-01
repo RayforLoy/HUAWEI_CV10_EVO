@@ -4,9 +4,9 @@
 
 项目目标是在 Galaxy Z Fold7 上运行标准 OpenXR 应用，由 HUAWEI VR Glass CV10 显示独立双目画面并提供头部 3DoF。Fold7 上未经修改的 Khronos `hello_xr` 已通过双眼镜片实拍、立体视差和眼镜姿态验证。当前使用定制运行时 **Monado CV10**。
 
-[Monado CV10 v0.1.4-rc.10](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.10) · [rc.5 整套发布与校验](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/cv10-fold7-20261129.1) · [稳定版 v0.1.3](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.3) · [Windows 连接线工具（主项目 v0.1.1）](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/v0.1.1) · [协作指南](AGENTS.md)
+[Fold7 配套 APK、线盒工具与校验](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/cv10-fold7-20261201.1) · [Monado CV10 v0.1.4-rc.11](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.11) · [稳定版 v0.1.3](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.3) · [协作指南](AGENTS.md)
 
-[Fold7 rc.10 实测与换机交接](docs/fold7-rc10-handoff-20261201.md) · [手机触摸板与 CF20 双手输入](docs/fold7-dual-controller.md) · [公司电脑实验记录](docs/cv10-company-handoff-20261128.md)
+[Fold7 rc.11 发布交接](docs/fold7-rc11-handoff-20261201.md) · [rc.10 兼容性与有声录屏实测](docs/fold7-rc10-handoff-20261201.md) · [手机触摸板与 CF20 双手输入](docs/fold7-dual-controller.md) · [公司电脑实验记录](docs/cv10-company-handoff-20261128.md)
 
 ## Android 源码与安装包
 
@@ -14,8 +14,8 @@
 
 | 项目 | 源码及构建 | 安装包 |
 | --- | --- | --- |
-| Monado CV10 运行时 | [源码及构建说明](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.4-rc.10/README.md)，本地位于 `ports/Monado_CV10` | 在 Broker 选择 **Monado CV10**（`org.cv10.monado.out_of_process.launcher_preview`）。[rc.10 ARM64 完整版和校验值](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.10) · [Broker 和 Windows 接收端](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.9) |
-| PiliPlus Monado 播放器 | [配套版本源码](https://github.com/RayforLoy/piliplus_monado/tree/cv10-monado-rc5-20261129)，本地位于 `ports/piliplus_monado` | [PiliPlus ARM64 APK 与 SHA-256](https://github.com/RayforLoy/piliplus_monado/releases/tag/cv10-monado-rc5-20261129) |
+| Monado CV10 运行时 | [源码及构建说明](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.4-rc.11/README.md)，本地位于 `ports/Monado_CV10` | 在 Broker 选择 **Monado CV10**（`org.cv10.monado.out_of_process.launcher_preview`）。[rc.11 ARM64 完整版和校验值](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.11) · [Broker 和 Windows 手柄接收端](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.9) |
+| PiliPlus Monado 播放器 | [RC6 源码](https://github.com/RayforLoy/piliplus_monado/tree/cv10-monado-rc6-20261201)，本地位于 `ports/piliplus_monado` | [ARM64 APK，分 Android 10–14 和 Android 15+](https://github.com/RayforLoy/piliplus_monado/releases/tag/cv10-monado-rc6-20261201) |
 | Pocket XR CV10 | [构建和显示接入](https://github.com/RayforLoy/pocket-xr-cv10/blob/cv10-v1.6.33-monado-rc5/docs/CV10.md)，本地位于 `ports/pocket-xr-cv10` | [CV10 Spatial Desk ARM64 APK 与 SHA-256](https://github.com/RayforLoy/pocket-xr-cv10/releases/tag/cv10-v1.6.33-monado-rc5) |
 | Moonlight XR CV10 串流客户端 | [源码补丁、构建及实机记录](ports/moonlight-xr/README.md) | 构建 `nonRootRelease` 的 arm64-v8a APK。正常退出及重进已使用带卸载修复的 Monado 预览包验证 |
 
@@ -29,6 +29,8 @@ git clone --branch main https://github.com/RayforLoy/HUAWEI_CV10_EVO.git
 
 rc.10 首次启动会打开 CV10 兼容性检查，覆盖更新后可从「设置 → 诊断」复查。头显录屏可录入当前 OpenXR 应用允许捕获的播放音频，首页可选 VR 音频输出。会话高刷和输出切换在进入、退出 VR 时使用 Shizuku，播放期间由 Android 保持设置。[安装、复测与发布摘要](docs/fold7-rc10-handoff-20261201.md)
 
+rc.11 修复首次冷启动时音频会话查询可能阻塞外显窗口创建的问题。用 Fold7 和原厂线先接眼镜，再冷启动样例，修复预览首次就拍到蓝色方块。[首启复测](docs/fold7-rc11-handoff-20261201.md#fold7-首启复测)
+
 rc.9 支持在手机上开始和停止头显录屏。设备首页显示协商分辨率、刷新率及系统服务。普通手机手柄使用 Android 竖屏，Xbox 界面使用横屏，CF20 和手机的激光角度可单独调整。新装默认沿用 Fold7 实测配置，虚拟瞳距 71 mm、每眼 2240×2240、中心锐化开启、眼镜亮度 4 档，Pocket XR 预览开启宽画布。[实测、资源配置与发布摘要](docs/fold7-rc9-handoff-20261129.md)
 
 rc.8 的 3D 启动器通过标准 OpenXR Actions 获取左右手指向、确认与返回，并通过 OpenXR 渲染模型扩展显示内置手机模型及已导入的 CF20 模型。[启动器与手柄说明](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.4-rc.8/README.md) · [Fold7 原厂线黑屏对照](docs/device-openxr-check.md#11-月-29-日再次复现)
@@ -41,7 +43,7 @@ rc.5 的「设备」页引导安装 Broker、检查运行时和 USB 授权。「
 
 [整合版实测与原厂实现对照计划](docs/cv10-unified-runtime.md) · [2026-11-27 夜间维护交接](docs/cv10-maintenance-20261127.md)
 
-当前源码的原厂交互适配、中心超分辨率和增强渲染设置见以下文档。[Monado CV10 使用说明](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.4-rc.10/README.md) · [原厂渲染对照](docs/cv10-oem-rendering.md) · [原厂手机与 CF20 切换](controller/oem-controller-switching.md) · [Fold7 已知问题](docs/fold7-openxr-known-issues.md)
+当前源码的原厂交互适配、中心超分辨率和增强渲染设置见以下文档。[Monado CV10 使用说明](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.4-rc.11/README.md) · [原厂渲染对照](docs/cv10-oem-rendering.md) · [原厂手机与 CF20 切换](controller/oem-controller-switching.md) · [Fold7 已知问题](docs/fold7-openxr-known-issues.md)
 
 ## 各会话进度 · 2026-11-26
 

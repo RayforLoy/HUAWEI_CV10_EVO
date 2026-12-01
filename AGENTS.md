@@ -4,7 +4,7 @@
 
 ## 接手工作树
 
-主项目的 `main` 固定 Monado CV10 v0.1.4-rc.10。本轮换机接手以 `main` 和 Monado 发布标签为准。在仓库根目录运行以下命令，核对未提交工作、与远端的差距以及各子模块提交。[rc.10 实测、安装与复现](docs/fold7-rc10-handoff-20261201.md) · [首次检出和初始化子模块](README.md#android-源码与安装包)
+主项目的 `main` 固定 Monado CV10 v0.1.4-rc.11、PiliPlus CV10 RC6 和 CV10 Spatial Desk 1.6.33。在仓库根目录运行以下命令，核对未提交工作、与远端的差距以及各子模块提交。[发布版本及 Fold7 复测](docs/fold7-rc11-handoff-20261201.md) · [首次检出和初始化子模块](README.md#android-源码与安装包)
 
 ```powershell
 git fetch origin --tags
@@ -18,10 +18,10 @@ git -C ports/Monado_CV10 describe --tags --always
 
 ## 在新电脑上复现
 
-- **直接安装**　Monado CV10 v0.1.4-rc.10 提供含 CF20、原厂 6DoF 模型及定位资源的 ARM64 完整版。用 `Get-FileHash <文件> -Algorithm SHA256` 与发布附件核对。覆盖安装已有运行时需要相同签名。[完整版与摘要](docs/fold7-rc10-handoff-20261201.md#安装包) · [v0.1.3 稳定版](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.3) · [Windows x64 连接线工具](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/v0.1.1)
+- **直接安装**　Monado CV10 v0.1.4-rc.11 提供含 CF20、原厂 6DoF 模型及定位资源的 ARM64 完整版。用 `Get-FileHash <文件> -Algorithm SHA256` 与发布附件核对。覆盖安装已有运行时需要相同签名。[完整版与摘要](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.11) · [应用、Windows 线盒工具与固件](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/cv10-fold7-20261201.1)
 - **验证整合功能**　首次启动会进入兼容性检查，之后可从「设置 → 诊断」打开。通过「设备」页选择 Broker 中的 **Monado CV10**，授权 USB 并核对协商输出。首页提供音频输出和头显录屏，使用中可从手机手柄长按菜单录制。真机 6DoF 需要定位套件、设备标定以及经校验的厂商资源。[本轮实测范围](docs/fold7-rc10-handoff-20261201.md#fold7-实测)
-- **构建 Monado**　更新干净工作树后运行 `git submodule update --init --recursive`。ARM64 预览包使用 `-Pcv10Abi=arm64-v8a -Pcv10LauncherPreview=true`。完整版另外提供手柄模型及定位资源。[rc.10 完整版构建参数](docs/fold7-rc10-handoff-20261201.md#重新构建)
-- **移植其他应用**　可复用仓库内的 [OpenXR 移植流程](.agents/skills/cv10-openxr-port/SKILL.md)。[Globalka](ports/globalka/README.md) 已实测手机和 Windows 桌面投屏。[配套 PiliPlus](https://github.com/RayforLoy/piliplus_monado/releases/tag/cv10-monado-rc5-20261129)沿用上一轮 APK。前一双手柄版在 Fold7 眼镜内通过手机与 CF20 的选择、模型和回正测试。
+- **构建 Monado**　更新干净工作树后运行 `git submodule update --init --recursive`。ARM64 预览包使用 `-Pcv10Abi=arm64-v8a -Pcv10LauncherPreview=true`。完整版另外提供手柄模型及定位资源。[完整版构建参数](docs/fold7-rc10-handoff-20261201.md#重新构建)
+- **移植其他应用**　可复用仓库内的 [OpenXR 移植流程](.agents/skills/cv10-openxr-port/SKILL.md)。[Globalka](ports/globalka/README.md) 已实测手机和 Windows 桌面投屏。[PiliPlus RC6](https://github.com/RayforLoy/piliplus_monado/releases/tag/cv10-monado-rc6-20261201)分别提供 Android 10–14 和 Android 15+ 的 ARM64 包，Fold7 使用 Android 15+ 包。
 - **本地资料**：`.research/` 是本机构建、日志和厂商样本的工作目录，`resources/` 为 Git 忽略的临时收件目录，整理后保持为空。固件与烧录工具、文档、APK 附件和其余工具按 [README 归档规则](README.md#资料归档与发布规则)存放。新电脑上需另外准备所需上游源码、SDK 或样本；目录名和 ADB 序列号以当前机器为准。
 
 ## 设备与验收

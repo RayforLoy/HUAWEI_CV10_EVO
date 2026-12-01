@@ -42,9 +42,9 @@ Windows 连接线工具烧录时会在 `%LOCALAPPDATA%\CV10-Cable-Tool\Backups` 
 | --- | --- | --- |
 | [原厂 C9.49.6](../firmware_update/firmware/cable/stock/CV10-cable-C9.49.6.bin) | `1A69` | 本线原始备份，原文件 `CV10-cable-20261125-210954.bin` 和多次升级前后双读内容相同。已实机回刷校验。 |
 | 原厂 C9.52.6（本地样本） | `2DCB` | 群友备份，原文件 `CV10-cable-20261125-184049.bin`。已在线盒实测，随后回刷本线原版。 [P40 角色记录](../research/evidence/p40-original-c9526-power-roles.txt) |
-| C9.53.6 来样（本地样本） | `D0DB` | 用户提供的线盒导出，来源描述为官方售后版。已核对 CRC、输入限流和 PD 离线回放。 [C9.53.6 与 C9.52.6 对照](cable-c9536-vs-c9526.md) |
+| [C9.53.6 原版参考镜像](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/download/cv10-fold7-20261201.1/CV10-cable-C9.53.6-stock.bin) | `D0DB` | 用户提供的线盒导出，来源描述为官方售后版。下载与 Monado 内置 `stock53.bin` 一致。回刷优先选择本线备份。 [C9.53.6 与 C9.52.6 对照](cable-c9536-vs-c9526.md) |
 | C9.53.6 供电测试版 | `7EF0` | 安卓线盒工具内置。符合 5 V / 3 A 上游协商条件时向手机发布 5 V / 2 A。Fold7 实刷、完整回读及重启通过。 [生成脚本](../tools/patch_c9536_charging.py) |
-| C9.53.6 群友版 · 仅 Pin C | `A5CB` | 安卓线盒工具 v1.1 内置。供电逻辑与上项一致，DP Discover Modes 仅声明 Pin C。 [字节差异与离线回放](cable-c9536-pin-c.md) |
+| [C9.53.6 群友版 · 仅 Pin C](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/download/cv10-fold7-20261201.1/CV10-cable-C9.53.6-Pin-C.bin) | `A5CB` | 下载与 Monado 内置 `pinc.bin` 一致。供电逻辑与上项一致，DP Discover Modes 仅声明 Pin C。 [字节差异与离线回放](cable-c9536-pin-c.md) |
 | C9.53.6 · RT9471 2.5 A ＋ 条件式 2 A | `ACC2` | 安卓线盒工具 v1.2 内置。RT9471 输入限流设为 2.5 A。保留原厂上游请求，上游完成 5 V / 3 A 协商后可向手机发布 5 V / 2 A。 [镜像 SHA-256](../tools/cable-android/README.md#读取备份与刷写) |
 | [C9.49.6 2 A 观测版](../firmware_update/firmware/cable/modified/C9.49.6-2A-input-observer.bin) | `27B9` | Windows 实机读回 `IBUS=28`，同一测试配置有 Windows、P40 和 Fold7 出图记录。此镜像已核对与项目 Android APK 内置固件相同。 [Windows 输入限流对照](../research/evidence/pc-original-2a-input-20261126.json) · [Fold7 和 P40 实测](../research/evidence/fold7-original-2a-openxr-20261126.json) |
 | [C9.52.6 2 A](../firmware_update/firmware/cable/modified/C9.52.6-2A-input.bin) | `7E58` | `IBUS` 初始化为 `0x28`。通过镜像校验和 PD 离线回放，实机带载待验证。 |

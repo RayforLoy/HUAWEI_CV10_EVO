@@ -17,7 +17,7 @@
 
 ## Windows 图形工具
 
-单独将原厂线标有“连接手机”的插头接电脑，打开 Windows x64 工具。[CV10-Cable-Tool.exe](../firmware_update/tools/windows/CV10-Cable-Tool.exe)
+单独将原厂线标有「连接手机」的插头接电脑，打开 Windows x64 工具。[Windows EXE 与校验](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/cv10-fold7-20261201.1) · [仓库中的 EXE](../firmware_update/tools/windows/CV10-Cable-Tool.exe)
 
 - **导出固件**只需选择保存目录。两次回读一致且 CRC 校验通过后，工具用镜像版本和时间戳生成文件名，例如 `CV10-cable-C9.49.6-20261126-142530-123456.bin`。
 - **烧录固件**只需选择待烧录的 `.bin`。工具双读当前固件、比对写入区，并把原始镜像保存到 `%LOCALAPPDATA%\CV10-Cable-Tool\Backups`。预检显示当前版本、目标版本、差异扇区和备份路径。确认后才对差异扇区写入。若预检后目标或备份文件发生改动，工具会要求重新预检。

@@ -451,6 +451,12 @@ input[type="radio"], input[type="checkbox"] { flex: 0 0 auto; width: 1rem; heigh
 .faq details[open] summary, .faq summary:hover { color: var(--accent-dark); }
 .faq-content { max-width: 58rem; padding: 0 1.15rem 1rem; color: var(--muted); }
 .faq-content p + p { margin-top: .4rem; }
+.firmware-section { margin-block: 2.5rem 2.15rem; }
+.firmware-grid { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); gap: .9rem; }
+.firmware-panel { min-width: 0; padding: clamp(1rem, 2.3vw, 1.45rem); border: 1px solid var(--border); border-radius: .95rem; background: var(--surface); }
+.firmware-panel h3 { font-size: 1.23rem; }
+.firmware-instructions { background: #f7f3fb; }
+.firmware-instructions > a { display: inline-block; color: var(--accent-dark); }
 .after-setup {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
@@ -504,6 +510,7 @@ input[type="radio"], input[type="checkbox"] { flex: 0 0 auto; width: 1rem; heigh
     .reset-button { margin-left: 0; }
     .verification { grid-template-columns: minmax(0, 1fr); }
     .proof-image { max-width: 17rem; }
+    .firmware-grid { grid-template-columns: minmax(0, 1fr); }
     .after-setup { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 26rem) {
@@ -519,4 +526,7 @@ input[type="radio"], input[type="checkbox"] { flex: 0 0 auto; width: 1rem; heigh
     .guide-controls { gap: .38rem; }
     .guide-controls .button { padding-inline: .62rem; }
     .footer-inner { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 22rem) {
+    .site-nav .repo-link { display: none; }
 }

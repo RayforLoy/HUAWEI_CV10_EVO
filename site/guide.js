@@ -37,7 +37,7 @@
             name: "华为原厂线",
             note: "先给线盒辅助口供电，接好眼镜端，再把标有「连接手机」的一端插到已解锁的手机。",
             detail: "确认主机支持 DP Pin C 时，可参考项目的 C9.53.6 3 A Pin C 版方案，并配备支持 5 V / 3 A 固定档的 PD 电源。升级前保存原固件备份。",
-            link: ["原厂线升级与回刷说明", "https://github.com/RayforLoy/HUAWEI_CV10_EVO/blob/main/docs/firmware-update.md#vl105-线缆镜像"],
+            link: ["查看原厂线固件、Windows 工具与回刷说明", "#cable-firmware"],
         },
         hub: {
             name: "带视频输出的 Hub",
