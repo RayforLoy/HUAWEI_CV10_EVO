@@ -35,7 +35,7 @@
                 <p class="hero-description">选好手机和接线方式，跟着向导安装 Monado CV10、授权眼镜，并验证双眼出图和头部追踪。</p>
                 <div class="hero-actions">
                     <a class="button primary" href="#configure">开始配置</a>
-                    <a class="button light" href="https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.11">查看运行时下载</a>
+                    <a class="button light" href="https://github.com/RayforLoy/Monado_CV10/releases">查看运行时下载</a>
                 </div>
             </div>
             <figure class="hero-visual">
@@ -145,26 +145,21 @@
 
                     <section class="guide-panel" id="apps-panel" aria-labelledby="apps-title" data-panel="1">
                         <h3 id="apps-title" tabindex="-1">安装运行时与测试应用</h3>
-                        <p class="panel-intro">把这三个 APK 装到手机上，按 Android 提示允许当前安装来源。</p>
+                        <p class="panel-intro">在各发布页的 Assets 中下载 APK。安装时按 Android 提示允许当前安装来源。</p>
                         <ul class="download-list">
                             <li>
-                                <div><strong>Monado CV10</strong><span>v0.1.4-rc.11 · ARM64 完整版</span></div>
-                                <a class="button small light" href="https://github.com/RayforLoy/Monado_CV10/releases/download/v0.1.4-rc.11/Monado-CV10-0.1.4-rc.11-arm64-v8a.apk" aria-label="下载 Monado CV10 APK">下载 APK</a>
+                                <div><strong>Monado CV10</strong><span>ARM64 完整版 · 同一发布条目提供 SHA-256 校验值</span></div>
+                                <a class="button small light" href="https://github.com/RayforLoy/Monado_CV10/releases" aria-label="Monado CV10 发布页">发布页</a>
                             </li>
                             <li>
-                                <div><strong>OpenXR Runtime Broker</strong><span>Khronos · 选择当前运行时</span></div>
-                                <a class="button small light" href="https://github.com/RayforLoy/Monado_CV10/releases/download/v0.1.4-rc.9/Khronos-OpenXR-Runtime-Broker-1.0.0.apk" aria-label="下载 Khronos Runtime Broker APK">下载 APK</a>
+                                <div><strong>OpenXR Runtime Broker</strong><span>Khronos · 在 Monado 发布列表中查找带 Broker APK 的条目</span></div>
+                                <a class="button small light" href="https://github.com/RayforLoy/Monado_CV10/releases" aria-label="提供 Khronos Runtime Broker APK 的 Monado 发布列表">发布页</a>
                             </li>
                             <li>
-                                <div><strong>hello_xr OpenGLES</strong><span>Khronos 1.1.65 · 原版双目样例</span></div>
-                                <a class="button small light" href="https://github.com/KhronosGroup/OpenXR-SDK-Source/releases/download/release-1.1.65/hello_xr-OpenGLES-release-1.1.65.apk" aria-label="下载 hello_xr OpenGLES APK">下载 APK</a>
+                                <div><strong>hello_xr OpenGLES</strong><span>Khronos · 选择 OpenGLES 版双目样例 APK</span></div>
+                                <a class="button small light" href="https://github.com/KhronosGroup/OpenXR-SDK-Source/releases" aria-label="Khronos OpenXR SDK 发布页">发布页</a>
                             </li>
                         </ul>
-                        <p class="field-note link-row">
-                            <a href="https://github.com/RayforLoy/Monado_CV10/releases">运行时发布历史</a>
-                            <a href="https://github.com/RayforLoy/Monado_CV10/releases/download/v0.1.4-rc.11/SHA256SUMS">下载校验值</a>
-                            <a href="https://play.google.com/store/apps/details?id=org.khronos.openxr.runtime_broker">Broker 的 Play 商店页面</a>
-                        </p>
                         <div class="checks" data-enhanced hidden>
                             <label><input type="checkbox" data-check="installed"> 已安装 Monado CV10、Broker 和 hello_xr</label>
                         </div>
@@ -247,7 +242,7 @@
                     <summary>系统显示有 90 Hz，镜片一直黑</summary>
                     <div class="faq-content">
                         <p>检查佩戴感应窗是否被正确触发，并在 Broker 确认选中了 Monado CV10。使用原厂线时可保留手机端与辅助供电，拔下眼镜端约 5 秒后接回，按提示重新允许 USB，再启动样例。用实际镜片画面确认恢复。</p>
-                        <p>rc.11 已修复首次启动时外显窗口可能超时的问题。升级后先接眼镜，再打开原版 <code>hello_xr</code>。如果仍黑屏，记录机型、接法、协商输出和镜片状态。<a href="https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.11">rc.11 发布说明</a></p>
+                        <p>rc.11 已修复首次启动时外显窗口可能超时的问题。升级后先接眼镜，再打开原版 <code>hello_xr</code>。如果仍黑屏，记录机型、接法、协商输出和镜片状态。<a href="https://github.com/RayforLoy/Monado_CV10/releases">Monado CV10 发布页</a></p>
                     </div>
                 </details>
                 <details>
@@ -261,6 +256,14 @@
                     <div class="faq-content">
                         <p>区分眼镜协商模式和实际呈现频率。Fold7 曾在外显协商 90 Hz 时只实呈约 60 帧/秒。已确认双眼出图后，可在 Monado「设备 → 系统服务」设置 Fold7 高刷。会话高刷在进入和退出时使用 Shizuku，会话期间由 Android 保持设置。</p>
                         <p><a href="https://github.com/RikkaApps/Shizuku/releases">Shizuku 发布页</a> · <a href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/blob/main/docs/fold7-openxr-known-issues.md">呈现频率与排查记录</a></p>
+                    </div>
+                </details>
+                <details id="audio-distortion">
+                    <summary>眼镜扬声器有破音、爆音或杂音</summary>
+                    <div class="faq-content">
+                        <p>启动 Shizuku 并授权 Monado。到「设备 → VR 音频输出」选择「CV10 USB 扬声器」，退出并重新进入 VR，再播放同一段媒体。旧版的对应选项叫「VR Glass 扬声器」。</p>
+                        <p>Fold7 同时识别到眼镜的 HDMI 与 USB 音频输出。本次对照中，旧版选「系统默认」时实际走 HDMI，切到 CV10 USB 后声音正常。rc.12 首次使用时优先选择 CV10 USB，已保存的输出选择会保留。选「系统默认」时由 Android 选路。退出 VR 后，Monado 恢复进入前的音频输出偏好。</p>
+                        <p><a href="https://github.com/RayforLoy/Monado_CV10/releases">Monado CV10 下载与发布说明</a></p>
                     </div>
                 </details>
                 <details>
@@ -283,11 +286,11 @@
                     <ul class="download-list">
                         <li>
                             <div><strong>Windows x64 线盒升级工具</strong><span>导出、预检、烧录及完整回读</span></div>
-                            <a class="button small light" href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/download/cv10-fold7-20261201.1/CV10-Cable-Tool.exe" aria-label="下载 Windows 线盒升级工具 EXE">下载 EXE</a>
+                            <a class="button small light" href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases" aria-label="Windows 线盒升级工具发布页">发布页</a>
                         </li>
                         <li>
-                            <div><strong>Android 线盒工具 v1.2</strong><span>用手机读出、备份和更新原厂线</span></div>
-                            <a class="button small light" href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/download/cv10-fold7-20261201.1/CV10-Cable-Tool-Android-v1.2.apk" aria-label="下载 Android 线盒工具 APK">下载 APK</a>
+                            <div><strong>Android 线盒工具</strong><span>用手机读出、备份和更新原厂线</span></div>
+                            <a class="button small light" href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases" aria-label="Android 线盒工具发布页">发布页</a>
                         </li>
                         <li>
                             <div><strong>C9.53.6 3 A Pin C 版</strong><span>社区修改版 · CRC A5CB · 主机需支持 DP Pin C</span></div>
@@ -316,14 +319,15 @@
             </div>
         </section>
 
-        <section class="after-setup" aria-labelledby="after-setup-title">
+        <section id="apps" class="after-setup" aria-labelledby="after-setup-title">
             <div>
                 <h2 id="after-setup-title">点亮后可以试这些应用</h2>
-                <p>沿用 Broker 中的 Monado CV10 选择。</p>
+                <p>通过各应用的发布页下载新版 APK。</p>
             </div>
             <div class="app-links">
-                <a href="https://github.com/RayforLoy/piliplus_monado/releases/tag/cv10-monado-rc6-20261201"><strong>PiliPlus Monado RC6</strong><span>Android 10–14 或 Android 15+ · 头显视频</span></a>
-                <a href="https://github.com/RayforLoy/pocket-xr-cv10/releases/tag/cv10-v1.6.33-monado-rc5"><strong>CV10 Spatial Desk 1.6.33</strong><span>Pocket XR 空间桌面</span></a>
+                <a href="https://github.com/RayforLoy/piliplus_monado/releases"><strong>PiliPlus Monado</strong><span>头显视频 · 按发布说明选择 Android 版本</span></a>
+                <a href="https://github.com/RayforLoy/pocket-xr-cv10/releases"><strong>CV10 Spatial Desk</strong><span>Pocket XR 空间桌面</span></a>
+                <a href="https://github.com/RayforLoy/CV10-projector/releases"><strong>CV10 投屏器</strong><span>Android 14+ · 独立手机投屏 · 支持环幕</span></a>
             </div>
         </section>
     </main>
@@ -334,7 +338,7 @@
             <div>
                 <a href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/blob/main/README.md">项目文档</a>
                 <a href="#cable-firmware">原厂线固件</a>
-                <a href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/cv10-fold7-20261201.1">全套下载</a>
+                <a href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases">全套下载</a>
                 <a href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/issues">反馈问题</a>
             </div>
         </div>
