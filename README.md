@@ -1,5 +1,7 @@
 # HUAWEI CV10 EVO
 
+**[交互式 CV10 安卓连接配置教程](https://rayforloy.github.io/HUAWEI_CV10_EVO/)** · 按机型与接法配置 Monado、核对 USB 和外显，并验证镜片出图。
+
 项目目标是在 Galaxy Z Fold7 上运行标准 OpenXR 应用，由 HUAWEI VR Glass CV10 显示独立双目画面并提供头部 3DoF。Fold7 上未经修改的 Khronos `hello_xr` 已通过双眼镜片实拍、立体视差和眼镜姿态验证。当前使用定制运行时 **Monado CV10**。
 
 [Monado CV10 v0.1.4-rc.10](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.10) · [rc.5 整套发布与校验](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/cv10-fold7-20261129.1) · [稳定版 v0.1.3](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.3) · [Windows 连接线工具（主项目 v0.1.1）](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/v0.1.1) · [协作指南](AGENTS.md)
@@ -7,6 +9,8 @@
 [Fold7 rc.10 实测与换机交接](docs/fold7-rc10-handoff-20261201.md) · [手机触摸板与 CF20 双手输入](docs/fold7-dual-controller.md) · [公司电脑实验记录](docs/cv10-company-handoff-20261128.md)
 
 ## Android 源码与安装包
+
+教程源码位于 [site](site/)。在仓库根目录运行 `python -m http.server --directory site` 可本地预览。推送 `main` 后由 [GitHub Pages 工作流](.github/workflows/android-guide-pages.yml)发布。
 
 | 项目 | 源码及构建 | 安装包 |
 | --- | --- | --- |
