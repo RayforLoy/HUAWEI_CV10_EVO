@@ -16,6 +16,7 @@
 | --- | --- | --- |
 | Monado CV10 运行时 | [源码及构建说明](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.4-rc.11/README.md)，本地位于 `ports/Monado_CV10` | 在 Broker 选择 **Monado CV10**（`org.cv10.monado.out_of_process.launcher_preview`）。[rc.11 ARM64 完整版和校验值](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.11) · [Broker 和 Windows 手柄接收端](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.9) |
 | PiliPlus Monado 播放器 | [RC6 源码](https://github.com/RayforLoy/piliplus_monado/tree/cv10-monado-rc6-20261201)，本地位于 `ports/piliplus_monado` | [ARM64 APK，分 Android 10–14 和 Android 15+](https://github.com/RayforLoy/piliplus_monado/releases/tag/cv10-monado-rc6-20261201) |
+| CV10 投屏（CV10 Projector） | [独立 2D 投屏源码及构建](https://github.com/RayforLoy/CV10-projector)，本地位于 `ports/cv10-mirror` | [Android 14+ APK、实测及 SHA-256](https://github.com/RayforLoy/CV10-projector/releases/tag/v0.1.5) |
 | Pocket XR CV10 | [构建和显示接入](https://github.com/RayforLoy/pocket-xr-cv10/blob/cv10-v1.6.33-monado-rc5/docs/CV10.md)，本地位于 `ports/pocket-xr-cv10` | [CV10 Spatial Desk ARM64 APK 与 SHA-256](https://github.com/RayforLoy/pocket-xr-cv10/releases/tag/cv10-v1.6.33-monado-rc5) |
 | Moonlight XR CV10 串流客户端 | [源码补丁、构建及实机记录](ports/moonlight-xr/README.md) | 构建 `nonRootRelease` 的 arm64-v8a APK。正常退出及重进已使用带卸载修复的 Monado 预览包验证 |
 
