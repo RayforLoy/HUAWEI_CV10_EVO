@@ -22,6 +22,7 @@
                 <a href="#configure">配置教程</a>
                 <a href="#troubleshooting">连接排障</a>
                 <a href="#cable-firmware">线盒工具</a>
+                <a href="#community">交流 QQ 群</a>
                 <a class="repo-link" href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/tree/main">GitHub<span class="repo-label"> 源码</span></a>
             </nav>
         </div>
@@ -258,6 +259,18 @@
                         <p><a href="https://github.com/RikkaApps/Shizuku/releases">Shizuku 发布页</a> · <a href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/blob/main/docs/fold7-openxr-known-issues.md">呈现频率与排查记录</a></p>
                     </div>
                 </details>
+                <details id="display-flicker">
+                    <summary>已知问题：CV10 周期性闪屏、黑屏或戴回后不亮</summary>
+                    <div class="faq-content">
+                        <p>部分手机在 USB-C 直连 CV10 时会反复闪黑。原厂固件有 DP 接收及面板侧 FIFO 检测，也能在部分异常下请求 DP 重训练。当前优先排查手机和眼镜之间的 DP 链路、输出时序和供电。像素时钟漂移及每次闪黑是否都触发重训练仍待实测。</p>
+                        <ul>
+                            <li>用全功能短 C-C 线直连对照。使用原厂线盒时，接稳定的外部 5 V 电源。若手机提供 3200×1600 @ 70 Hz，可和 90 Hz 对照，并检查实际生效的模式。</li>
+                            <li>若系统仍识别到 CV10，可在支持该功能的 Monado 版本中点「设备 → 重启 CV10 外显」，需启动并授权 Shizuku。若镜片仍黑，可保持手机和线盒供电，只重接眼镜端。Fold7 曾通过重接眼镜恢复画面。</li>
+                            <li>可尝试带 HDMI 输出的 USB-C Hub，再接主动式 HDMI → USB-C AR 眼镜线。群友报告这套接法消除了直连闪屏。它改变了眼镜所接的 DP 发射端，也可能改变时序和供电。请核对实际刷新率。用于 OpenXR 时，还需确认转接链能把眼镜的 USB 控制和 IMU 数据送回手机。</li>
+                        </ul>
+                        <p><a href="https://github.com/RayforLoy/HUAWEI_CV10_EVO/blob/main/docs/device-openxr-check.md">实机时序与重接记录</a></p>
+                    </div>
+                </details>
                 <details id="audio-distortion">
                     <summary>眼镜扬声器有破音、爆音或杂音</summary>
                     <div class="faq-content">
@@ -329,6 +342,16 @@
                 <a href="https://github.com/RayforLoy/pocket-xr-cv10/releases"><strong>CV10 Spatial Desk</strong><span>Pocket XR 空间桌面</span></a>
                 <a href="https://github.com/RayforLoy/CV10-projector/releases"><strong>CV10 投屏器</strong><span>Android 14+ · 独立整屏投屏，无需 Monado</span></a>
             </div>
+        </section>
+        <section id="community" class="troubleshooting" aria-labelledby="community-title">
+            <div class="section-heading">
+                <h2 id="community-title">华为 VR Glass 交流 QQ 群</h2>
+                <p>在 QQ 中搜索群号加入。</p>
+            </div>
+            <ul>
+                <li><strong>221642779</strong></li>
+                <li><strong>1081058510</strong>，加群验证答案为 <strong>华为VRGlass</strong>。</li>
+            </ul>
         </section>
     </main>
 
