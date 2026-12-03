@@ -1,0 +1,21 @@
+Fold7 SM-F9660, F9660ZCUDBZJ9, 2026-12-04 HKT
+Read-only adb bugreport collected around 00:03. This captures a reconnect.
+The start of the reported failure and optical output were not recorded in this capture.
+Source member: dumpstate-2026-12-04-00-03-14.txt
+Source ZIP SHA-256: 210b68c5e0e718b5519b931b177cc0846322b7932cb029cdaed17ee1540b4721
+
+Selected messages with original member line numbers and kernel uptime:
+
+537028 [46643.087225] secdp_pdic_noti_cb: PDIC_NOTIFY_ID_DP_CONNECT<0>
+537396 [46643.263199] dp_display_stream_disable: stream_id=0, active_stream_cnt=1, tot_dsc_blks_in_use=0
+539130 [46648.088290] secdp_pdic_noti_cb: PDIC_NOTIFY_ID_DP_CONNECT<1>
+539733 [46648.534722] secdp_pdic_noti_cb: PDIC_NOTIFY_ID_DP_HPD<low><.>
+540228 [46649.063123] secdp_pdic_noti_cb: PDIC_NOTIFY_ID_DP_LINK_CONF<C>
+540627 [46650.494899] secdp_pdic_noti_cb: PDIC_NOTIFY_ID_DP_HPD<high><.>
+540754 [46650.716580] dp_panel_read_dpcd: version:1.4, rate:540000, lanes:4
+540845 [46650.768307] dp_ctrl_link_train: link training #1 successful
+540852 [46650.797153] dp_ctrl_link_train: link training #2 successful
+541041 [46651.413805] dp_panel_resolution_info: SET NEW RESOLUTION: 3200x1600@90fps
+541044 [46651.413934] dp_display_stream_enable: dp active_stream_cnt:1, tot_dsc_blks_in_use=0
+3186518 12-04 00:03:24.269 DisplayDeviceRepository: Display device added: HUAWEIAV03, 3200 x 1600, renderFrameRate 90.0
+3186826 12-04 00:03:24.500 WindowManager: onDisplayAdded, displayId=204

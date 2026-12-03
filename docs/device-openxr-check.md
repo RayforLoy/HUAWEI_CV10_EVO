@@ -18,6 +18,8 @@
 
 ### 原厂线重接时的黑屏
 
+[持续黑屏的故障范围、固件线索与恢复对照](cv10-persistent-blackout-recovery.md)
+
 #### 11 月 29 日再次复现
 
 Galaxy Z Fold7 接原厂线，线盒回读版本字段为 `0C095306`。Monado CV10 Preview 使用 rc.7 指向修复测试构建 `dd0b260`，APK SHA-256 为 `ff2d123c4c3c7b270656eb0bc5b799e692c98efa9ba95228c278fc04f6ce5a5d`。Fold7 主屏为 120 Hz，系统报告外显 `HUAWEIAV03` 为 3200×1600、90 Hz，逻辑 ID 23。

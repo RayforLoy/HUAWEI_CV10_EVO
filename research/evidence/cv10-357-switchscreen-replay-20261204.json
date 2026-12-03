@@ -1,0 +1,268 @@
+{
+  "firmware_sha256": "85579969f7362cc9acf894cd351d54328763b1a6819c0953c64857a5d1aae7e8",
+  "scope": "Real Cortex-M AT, DHM, and message builder instructions. Sleep, log, GPIO and low-level I/O are stubs. The bridge hardware event callback in the on phase is explicit, not automatic evidence. No Android, AUX transport, or optical hardware.",
+  "configured_off_then_on": {
+    "command_off": {
+      "dp": [],
+      "io": [
+        [
+          "sleep ticks",
+          100
+        ],
+        [
+          "AT OK",
+          135142796
+        ]
+      ],
+      "request": 0
+    },
+    "worker_observes_off": {
+      "dp": [
+        {
+          "sop": 0,
+          "pd_header": "244F",
+          "pd_revision_field": 1,
+          "vdos": [
+            "FF018106",
+            "0000001A"
+          ]
+        }
+      ],
+      "io": [
+        [
+          "bridge audio",
+          1
+        ],
+        [
+          "sound controller",
+          0
+        ],
+        [
+          "GPIO write",
+          258,
+          0
+        ],
+        [
+          "GPIO config",
+          258,
+          1
+        ],
+        [
+          "sleep ticks",
+          10
+        ],
+        [
+          "GPIO write",
+          258,
+          1
+        ],
+        [
+          "sleep ticks",
+          30
+        ],
+        [
+          "sleep ticks",
+          10
+        ],
+        [
+          "panel backlight",
+          0
+        ],
+        [
+          "sleep ticks",
+          10
+        ],
+        [
+          "panel backlight",
+          1
+        ],
+        [
+          "sleep ticks",
+          10
+        ],
+        [
+          "stop offset",
+          "0x6dc07"
+        ]
+      ],
+      "request": 0
+    },
+    "command_on": {
+      "dp": [],
+      "io": [
+        [
+          "AT OK",
+          135142796
+        ]
+      ],
+      "request": 1
+    },
+    "worker_enters_bridge_initialization": {
+      "dp": [],
+      "io": [
+        [
+          "stop offset",
+          "0x6dd2d"
+        ]
+      ],
+      "request": 1
+    },
+    "modeled_bridge_high_callback": {
+      "dp": [
+        {
+          "sop": 0,
+          "pd_header": "264F",
+          "pd_revision_field": 1,
+          "vdos": [
+            "FF018106",
+            "0000009A"
+          ]
+        }
+      ],
+      "io": [
+        [
+          "bridge_register_io",
+          536946188
+        ],
+        [
+          "bridge_callback",
+          1
+        ]
+      ],
+      "request": 1
+    }
+  },
+  "off_overwritten_before_worker": {
+    "command_off": {
+      "dp": [],
+      "io": [
+        [
+          "sleep ticks",
+          100
+        ],
+        [
+          "AT OK",
+          135142796
+        ]
+      ],
+      "request": 0
+    },
+    "command_on": {
+      "dp": [],
+      "io": [
+        [
+          "AT OK",
+          135142796
+        ]
+      ],
+      "request": 1
+    },
+    "worker_first_looks_after_on": {
+      "dp": [],
+      "io": [
+        [
+          "stop offset",
+          "0x6decd"
+        ]
+      ],
+      "request": 1
+    }
+  },
+  "missing_dp_ready": {
+    "command_off": {
+      "dp": [],
+      "io": [
+        [
+          "sleep ticks",
+          100
+        ],
+        [
+          "AT OK",
+          135142796
+        ]
+      ],
+      "request": 0
+    },
+    "worker_observes_off": {
+      "dp": [],
+      "io": [
+        [
+          "bridge audio",
+          1
+        ],
+        [
+          "sound controller",
+          0
+        ],
+        [
+          "GPIO write",
+          258,
+          0
+        ],
+        [
+          "GPIO config",
+          258,
+          1
+        ],
+        [
+          "sleep ticks",
+          10
+        ],
+        [
+          "GPIO write",
+          258,
+          1
+        ],
+        [
+          "sleep ticks",
+          30
+        ],
+        [
+          "sleep ticks",
+          10
+        ],
+        [
+          "panel backlight",
+          0
+        ],
+        [
+          "sleep ticks",
+          10
+        ],
+        [
+          "panel backlight",
+          1
+        ],
+        [
+          "sleep ticks",
+          10
+        ],
+        [
+          "stop offset",
+          "0x6dc07"
+        ]
+      ],
+      "request": 0
+    },
+    "command_on": {
+      "dp": [],
+      "io": [
+        [
+          "AT OK",
+          135142796
+        ]
+      ],
+      "request": 1
+    },
+    "worker_waits_without_dp_switch_ready": {
+      "dp": [],
+      "io": [
+        [
+          "stop offset",
+          "0x6dcb9"
+        ]
+      ],
+      "request": 1
+    }
+  }
+}
