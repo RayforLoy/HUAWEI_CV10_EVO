@@ -4,7 +4,7 @@
 
 项目目标是在 Galaxy Z Fold7 上运行标准 OpenXR 应用，由 HUAWEI VR Glass CV10 显示独立双目画面并提供头部 3DoF。Fold7 上未经修改的 Khronos `hello_xr` 已通过双眼镜片实拍、立体视差和眼镜姿态验证。当前使用定制运行时 **Monado CV10**。
 
-[Monado CV10 v0.1.4-rc.12](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.12) · [Fold7 配套 APK、线盒工具与校验](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/cv10-fold7-20261201.1) · [稳定版 v0.1.3](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.3) · [协作指南](AGENTS.md)
+[Monado CV10 v0.1.4-rc.14](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.14) · [Fold7 配套 APK、线盒工具与校验](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/cv10-fold7-20261201.1) · [稳定版 v0.1.3](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.3) · [协作指南](AGENTS.md)
 
 [Fold7 rc.11 发布交接](docs/fold7-rc11-handoff-20261201.md) · [rc.10 兼容性与有声录屏实测](docs/fold7-rc10-handoff-20261201.md) · [手机触摸板与 CF20 双手输入](docs/fold7-dual-controller.md) · [公司电脑实验记录](docs/cv10-company-handoff-20261128.md)
 
@@ -14,7 +14,7 @@
 
 | 项目 | 源码及构建 | 安装包 |
 | --- | --- | --- |
-| Monado CV10 运行时 | [源码及构建说明](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.4-rc.12/README.md)，本地位于 `ports/Monado_CV10` | 在 Broker 选择 **Monado CV10**（`org.cv10.monado.out_of_process.launcher_preview`）。[rc.12 ARM64 完整版和校验值](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.12) · [Broker 和 Windows 手柄接收端](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.9) |
+| Monado CV10 运行时 | [源码及构建说明](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.4-rc.14/README.md)，本地位于 `ports/Monado_CV10` | 在 Broker 选择 **Monado CV10**（`org.cv10.monado.out_of_process.launcher_preview`）。[rc.14 ARM64 完整版和校验值](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.14) · [Broker 和 Windows 手柄接收端](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.9) |
 | PiliPlus Monado 播放器 | [RC6 源码](https://github.com/RayforLoy/piliplus_monado/tree/cv10-monado-rc6-20261201)，本地位于 `ports/piliplus_monado` | [ARM64 APK，分 Android 10–14 和 Android 15+](https://github.com/RayforLoy/piliplus_monado/releases/tag/cv10-monado-rc6-20261201) |
 | CV10 投屏（CV10 Projector） | [独立 2D 投屏源码及构建](https://github.com/RayforLoy/CV10-projector)，本地位于 `ports/cv10-mirror` | [Android 14+ APK、实测及 SHA-256](https://github.com/RayforLoy/CV10-projector/releases/tag/v0.1.5) |
 | Pocket XR CV10 | [构建和显示接入](https://github.com/RayforLoy/pocket-xr-cv10/blob/cv10-v1.6.33-monado-rc5/docs/CV10.md)，本地位于 `ports/pocket-xr-cv10` | [CV10 Spatial Desk ARM64 APK 与 SHA-256](https://github.com/RayforLoy/pocket-xr-cv10/releases/tag/cv10-v1.6.33-monado-rc5) |
@@ -27,6 +27,8 @@ git clone --branch main https://github.com/RayforLoy/HUAWEI_CV10_EVO.git
 ```
 
 进入仓库后运行 `git submodule update --init --recursive`。仅检出源码时，可在运行前为当前终端设置 `GIT_LFS_SKIP_SMUDGE=1`，跳过 Pocket XR 的历史 Play 发布附件。
+
+rc.14 减少 Pocket XR 兼容桥接的重复画布拷贝、显卡呈现时序查询和控制器轮询。「设置 → 实验室」提供眼镜 USB 黑屏恢复和 Android 外显电源复位。黑屏恢复等待确认 Android 外显移除后才重新开屏，超时也会补发开屏。实机恢复率、帧率和功耗收益待同机复测。 [持续黑屏排查](docs/cv10-persistent-blackout-recovery.md)
 
 rc.12 在 VR 会话中优先使用 CV10 USB 扬声器，保留已保存的输出选择。Fold7 同一段音频经 HDMI 播放时破音，切到 CV10 USB 后声音正常，退出后已核对媒体输出偏好恢复。[眼镜扬声器破音排查](https://rayforloy.github.io/HUAWEI_CV10_EVO/#audio-distortion)
 
