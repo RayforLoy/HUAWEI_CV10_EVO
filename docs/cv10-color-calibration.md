@@ -1,61 +1,51 @@
-# CV10 / Wolvic 颜色校准记录
+# CV10 / Wolvic 适配记录
 
-## 结论
+## 颜色
 
-镜片画面偏白是 **Wolvic 上游的颜色路径问题**，不是 Monado 运行时、CV10 光学或 Beam Pro 硬件的问题。
-上游 `DeviceDelegateOpenXR` 只给 Oculus/PFDM 平台选 sRGB swapchain；AOSP / Lynx 等通用 OpenXR 分支
-一律用 `GL_RGBA8`，而 CV10 这类合成器把 RGBA8 当线性数据再编码一次，导致已经 sRGB 编码的 WebXR
-内容被二次编码，画面发白。
+镜片画面偏白来自 Wolvic 上游的颜色路径，不是 Monado 运行时或 CV10 光学链路。
 
-## 现象对照
+`DeviceDelegateOpenXR` 原先只给 Oculus/PFDM 平台选择 sRGB swapchain，AOSP 等通用 OpenXR
+分支使用 `GL_RGBA8`。CV10 合成器把 RGBA8 当线性数据再编码一次，导致 WebXR 内容二次编码。
+修复后 AOSP 优先选 `GL_SRGB8_ALPHA8`，不支持时回退 `GL_RGBA8`，并关闭
+`GL_FRAMEBUFFER_SRGB_EXT`。仅关闭 framebuffer SRGB 而不改 swapchain 格式无效。
 
-| 客户端 | 颜色 |
-|---|---|
-| 官方 Wolvic lynx v1.10（Gecko） | 偏白 |
-| 官方 Wolvic lynx v1.4（Chromium） | 偏白 |
-| 上游 main 编译的 AOSP arm64 / Gecko（1.11） | 偏白 |
-| qiyu 定制构建 1.11.38 | 正常 |
+## 双手柄
 
-hello_xr 的颜色始终正常，说明运行时与畸变链路没有问题。
+Wolvic AOSP 分支现在同时支持手机手柄和 CF20：
 
-## 根因（源码位置）
+- 运行时系统名包含 `CV10` 时启用 `/interaction_profiles/huawei/controller`，不再按手机型号过滤。
+- 华为 profile 只绑定实际存在的组件：trigger `value`、trackpad `click/touch` 与二维
+  `trackpad`、Back `click`。多余的 `trigger/touch`、`back/touch/value` 和
+  `trackpad/value` 会使整组 suggested bindings 被运行时拒绝。
+- AOSP 包加入 HVR 模型资源；左手使用由 Monado phone GLB 转换的
+  `vr_controller_cv10_phone.obj`，右手使用 `vr_controller_focus.obj`。
+- 第一个手柄就绪时预加载同 profile 的左右手模型，避免较晚连接的 CF20 没有模型。
+- Monado 新增 `connectPhonePad` IPC，标准 OpenXR Loader 客户端无需建立旧式 Monado
+  socket 也能连接手机手柄服务。Wolvic 按 Activity 的 resume/pause 激活或隐藏悬浮层。
 
-`app/src/openxr/cpp/DeviceDelegateOpenXR.cpp`
+## 实机验证
 
-- `State::GetSwapChainCreateInfo()`：
-  - 上游：`#if OCULUSVR || PFDMXR` → `GL_SRGB8_ALPHA8`，否则 `GL_RGBA8`
-  - CV10 风格运行地对 `GL_RGBA8` swapchain 按线性处理并再做一次 sRGB 编码
-  - qiyu 颜色诊断记录：PM5544 测试图 `189 → 224`、`130 → 190`
-- `State::StartFrame()`：`glDisable(GL_FRAMEBUFFER_SRGB_EXT)` 原本只对
-  `OCULUSVR || PICOXR || PFDMXR` 生效
+XREAL Beam Pro / Android 14 / CV10：
 
-仅加 `glDisable(GL_FRAMEBUFFER_SRGB_EXT)`（把 AOSP 加进那个宏）**无效**，已于
-`ports/Wolvic_CV10` 的 `d06f3c02f` 撤回。必须同时改 swapchain 格式。
+```text
+OpenXR: NEW active mapping /interaction_profiles/huawei/controller
+Loading file: 'vr_controller_focus.obj'
+Loading file: 'vr_controller_cv10_phone.obj'
+Cv10PhonePad: Phone controller overlay active
+```
 
-## 已应用的修复
+左右手均获得射线，手机触摸板与 CF20 的 trigger/trackpad/back 输入绑定到华为原生输入。
+会话保持 `XR_SESSION_STATE_FOCUSED`，外屏为 `3200×1600@70`，`path=presentation`。
 
-仓库：`ports/Wolvic_CV10`，分支 `cv10/upstream-main`（基于 igalia 上游 `main` `5e1069df8`）
+## 源码与发布
 
-- `13a7310d9 fix(aosp): select sRGB swapchain to match CV10 color handling`
-  - AOSP 分支优先选 `GL_SRGB8_ALPHA8`，运行时不支持时回退 `GL_RGBA8`
-  - AOSP 分支也关闭 `GL_FRAMEBUFFER_SRGB_EXT`
-
-qiyu fork 侧的对应改动位于其工作树未提交的 color-diagnostics 改动中（补丁副本
-`.research/tmp-qiyu-color-stash.patch`），其中还有 `QIYUCOLOR` 诊断输出。
-
-## 状态
-
-- 最终 AOSP 包已实机复核：`Wolvic-aosp-arm64-gecko-generic-debug.apk`
-  （SHA-256 `80EF619FF587AFA0CC95D9E249C70DA20FB3631F31E456DC25D782C3E908CF6F`），
-  WebXR 不闪退、颜色正常、CF20 手柄射线与模型朝向一致。这是推荐的通用客户端，已放入本地发布包
-- 除颜色外，同一分支还修了三个 WebXR/手柄问题：AOSP manifest 保留 `WAKE_LOCK`（否则 Gecko 的
-  `NotifyWakeLockChanged` JNI 空指针崩溃）、`ExternalVR.cpp` 把未知控制器类型映射到
-  `OculusTouch3` 且 `xrCreateHandTrackerEXT` 失败时不中断输入源、无有效 aim pose 时改用 grip pose
-  同时驱动 WebXR 目标射线与手柄模型（与 1.11.38 的 qiyu 构建一致）
-- `Wolvic-1.11.38-arm64-debug.apk`（qiyu 构建）颜色也正常、WebXR 与手柄也正常，但含 qiyu 定制逻辑，
-  仅作为回退选项
-- 这些问题都是上游行为，适合向上游 Wolvic 提 issue/PR；本仓库的版本是本地修复
+- Monado：`ports/Monado_CV10`，`v0.1.4-rc.6` + `226a2ae`
+- Wolvic：`ports/Wolvic_CV10`，`cv10/upstream-main`，`e3d2f92e1`
+- 正式 Wolvic 1.11 APK SHA-256：
+  `1503C7BC9D5C08439633AFC690C881F91513237B7ABD200496FA8FD230F9D617`
+- 三个发布 APK 使用同一 `CN=CV10 Local Release` 证书，均无 `testOnly`/`debuggable`。
 
 ## 相关
 
 - [通用 Android 兼容与黑屏排查](cv10-beampro-compat.md)
+- [手机连接指南](cv10-connect-guide.md)
