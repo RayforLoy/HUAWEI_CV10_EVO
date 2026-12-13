@@ -13,11 +13,14 @@
 ```powershell
 $source = '.research/moonlight-xr-build'
 $patch = (Resolve-Path 'ports/moonlight-xr/cv10.patch').Path
+$sbsPatch = (Resolve-Path 'ports/moonlight-xr/cv10-sbs.patch').Path
 git clone https://github.com/Gilleece/moonlight-android-xr.git $source
 git -C $source checkout --detach 75d92f2559a91c92a68f05f14fc472b7284cc034
 git -C $source submodule update --init --recursive
 git -C $source apply --check $patch
 git -C $source apply $patch
+git -C $source apply --check $sbsPatch
+git -C $source apply $sbsPatch
 $sdk = ($env:LOCALAPPDATA + '/Android/Sdk').Replace('\', '/')
 Set-Content -Encoding ascii "$source/local.properties" "sdk.dir=$sdk"
 & "$source/gradlew.bat" -p $source :app:assembleNonRootRelease
@@ -26,6 +29,8 @@ Set-Content -Encoding ascii "$source/local.properties" "sdk.dir=$sdk"
 未配置 `keystore.properties` 时，输出为 `app/build/outputs/apk/nonRoot/release/app-nonRoot-release-unsigned.apk`。用 `zipalign -P 16 -f 4` 对齐，再用 `apksigner sign` 签名。覆盖安装时保留自己的签名证书。APK 中的 Moonlight 和第三方组件许可证沿用上游源码。
 
 本轮在 Windows 上用 JBR 25.0.3 完成 release 构建及 Lint。`testNonRootDebugUnitTest` 的 48 个测试套件共通过 335 项。开发签名 APK 版本为 `12.1-xr0.4.3`（31407），SHA-256 为 `581e973086ef5a2a378a542c2d87d32a8d768dc078e9723868f1131948fbaf39`。签名、16 KiB 原生库对齐、包名及仅含 `arm64-v8a` 已核对。DEX 检查确认上游对照 APK 缺少该方法，CV10 APK 包含该方法。
+
+`cv10-sbs.patch` 是同一基线 `75d92f2` 上的完整功能补丁（72 个文件）：视频布局增加 Full/Half SBS 与 Full/Half TAB，视图增加 180/360 全景与等距圆柱/鱼眼双投影（含鱼眼 360 的逐眼分割合成），并包含深度估计 3D 模式、X4000 机型判定与 Gen1 性能档等工作树改动。它与上面的兼容性小补丁没有重叠文件，按顺序叠加。会话内的显示模式在齿轮设置中切换：View（Screen/180/360）、Projection（Equirectangular/Fisheye）、Layout（Mono/Full SBS/Half SBS/Full TAB/Half TAB 等）。
 
 ## 兼容性修复
 
