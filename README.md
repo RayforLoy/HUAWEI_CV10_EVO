@@ -15,7 +15,7 @@
 | Wolvic CV10 浏览器 | 本地位于 `ports/Wolvic_CV10`（分支 `cv10/upstream-main`，HEAD `fadf763f1`） | 本地构建包内的 aospArm64GeckoGeneric signed release，签名 `CN=CV10 Local Release`，覆盖安装需同签名 |
 | vr-media-player | 本地工程位于 `.research/vr-media-player`（Godot 4.3 + GoZen/MediaCodec 硬件解码） | 本地构建包内的 APK32。支持 Mono/Full/Half SBS、Full/Half TAB 及文件名自动识别，需要存储访问权限 |
 
-2026-12-13 的本地发布包为 `.research/release-cv10-apps/cv10-apps-20261213.zip`（SHA-256 `e4e0308670f589f0db029b15b74ba80440f584b156b7827ac957d3ee7d7d984c`，327,048,686 字节），内含当前构建的 Monado CV10 预览运行时、Wolvic、Moonlight XR、vr-media-player 四个 APK、使用说明 PDF、`SHA256SUMS.txt` 与安装说明。三个客户端均已补齐 Android 11+ 的 `<queries>` 包可见性声明（Broker 与两个运行时包名），可在普通安卓设备上直接发现运行时。`.research` 是本机工作目录、不随 Git 提交；换机时按上表各行源码重建，或从该压缩包中取出 APK 后核对 SHA-256。手柄选择、手机面板与 6DoF 开关的完整操作说明见 [CV10 手柄选择与手机面板使用说明](docs/cv10-controller-usage-20261213.md)。
+2026-12-13 的本地发布包为 `.research/release-cv10-apps/cv10-apps-20261213.zip`（SHA-256 `12fb40cd8bf5614cf6bfb9158ce25e593f08ce918cfb24241f0a4d55a9d314b9`，332,012,752 字节），内含当前构建的 Monado CV10 预览运行时、Wolvic、Moonlight XR、vr-media-player、hello_xr 样例与 Khronos Runtime Broker 六个 APK、使用说明 PDF、`SHA256SUMS.txt` 与安装说明。三个客户端均已补齐 Android 11+ 的 `<queries>` 包可见性声明（Broker 与两个运行时包名），可在普通安卓设备上直接发现运行时。`.research` 是本机工作目录、不随 Git 提交；换机时按上表各行源码重建，或从该压缩包中取出 APK 后核对 SHA-256。手柄选择、手机面板与 6DoF 开关的完整操作说明见 [CV10 手柄选择与手机面板使用说明](docs/cv10-controller-usage-20261213.md)。
 
 新电脑运行以下命令，获取主项目及对应版本的子模块。
 

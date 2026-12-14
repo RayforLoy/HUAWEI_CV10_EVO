@@ -29,7 +29,7 @@
 
 ## 本地构建包（2026-12-13）
 
-以下包为本机当前源码的构建产物，不上传 GitHub，仅保存在本机 `.research/release-cv10-apps/`，压缩包内含相同的 `SHA256SUMS.txt` 与说明。压缩包 `cv10-apps-20261213.zip` 的 SHA-256 为 `e4e0308670f589f0db029b15b74ba80440f584b156b7827ac957d3ee7d7d984c`（327,048,686 字节），内含上述四个 APK 与使用说明 PDF（`MonadoCV10-launcher_preview通用安卓说明-cv10-controller-usage-20261213.pdf`，SHA-256 `61c536994a7693fe4339b3c02e24f9b2224793ea80c75e0b2b534470788d46d8`）。
+以下包为本机当前源码的构建产物，不上传 GitHub，仅保存在本机 `.research/release-cv10-apps/`，压缩包内含相同的 `SHA256SUMS.txt` 与说明。压缩包 `cv10-apps-20261213.zip` 的 SHA-256 为 `12fb40cd8bf5614cf6bfb9158ce25e593f08ce918cfb24241f0a4d55a9d314b9`（332,012,752 字节），内含下表六个 APK 与使用说明 PDF（`MonadoCV10-launcher_preview通用安卓说明-cv10-controller-usage-20261213.pdf`，SHA-256 `61c536994a7693fe4339b3c02e24f9b2224793ea80c75e0b2b534470788d46d8`）。
 
 | 文件 | SHA-256 | 说明 |
 | --- | --- | --- |
@@ -37,3 +37,5 @@
 | `Wolvic-aosp-arm64-gecko-generic-release-signed.apk` | `b28546cc1ad86d9842d2e076d3de0ba947097901039bdeb190d559e24aac21d8` | Wolvic CV10 分支（含 manifest 包可见性修复），aospArm64GeckoGeneric release；签名 `CN=CV10 Local Release`（`b672d61a…058985`） |
 | `MoonlightXR-cv10-sbs-release.apk` | `c665ebe3011d79eb73d6c382868cb9531fb963f6b0aa5f10bff666d0466aff58` | Moonlight XR 当前源码（`D:\moonlight-android-xr`，HEAD `75d92f25` + SBS/3D 工作树改动 + manifest 包可见性修复）nonRoot release；Android Debug 签名，全新安装需重新配对 PC |
 | `vr-media-player33.apk` | `6a091110059906b955681c88caa988c94b042a79e29139988372203f72c1496e` | vr-media-player APK33 release 版（Godot 4.3，GoZen template_release 库，MediaCodec 硬件解码，异步 seek，补齐预览版运行时包名可见性声明）；签名 `CN=CV10 Local Release`；需要存储访问权限 |
+| `hello_xr-OpenGLES-release-1.1.65.apk` | `29ae01ef6a4fea41d67816f7051698f2694ab08ced4c16c02bdd978e62975962` | Khronos 未修改 OpenGL ES hello_xr 样例 1.1.65（`org.khronos.openxr.hello_xr.opengles`），运行时与镜片验证用 |
+| `runtime_broker-1.0.0-release.apk` | `434bf81d7e9a3bd70f7f020f97658618b6085b0fd124a50b743a6bb4a71ca571` | Khronos OpenXR Runtime Broker 1.0.0（`org.khronos.openxr.runtime_broker`），设备无 Broker 时先装此包再选择运行时 |
