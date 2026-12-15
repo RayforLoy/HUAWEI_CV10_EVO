@@ -29,11 +29,11 @@
 
 ## 本地构建包（2026-12-13）
 
-以下包为本机当前源码的构建产物，不上传 GitHub，仅保存在本机 `.research/release-cv10-apps/`，压缩包内含相同的 `SHA256SUMS.txt` 与说明。压缩包 `cv10-apps-20261213.zip` 的 SHA-256 为 `12fb40cd8bf5614cf6bfb9158ce25e593f08ce918cfb24241f0a4d55a9d314b9`（332,012,752 字节），内含下表六个 APK 与使用说明 PDF（`MonadoCV10-launcher_preview通用安卓说明-cv10-controller-usage-20261213.pdf`，SHA-256 `61c536994a7693fe4339b3c02e24f9b2224793ea80c75e0b2b534470788d46d8`）。
+以下包为本机当前源码的构建产物，不上传 GitHub，仅保存在本机 `.research/release-cv10-apps/`，压缩包内含相同的 `SHA256SUMS.txt` 与说明。压缩包 `cv10-apps-20261213.zip` 的 SHA-256 为 `81df6575946c0c5863f782a4e9f24426c5f08a1405d551e4a652ab8534aaff5d`（332,161,648 字节），内含下表六个 APK 与使用说明 PDF（`MonadoCV10-launcher_preview通用安卓说明-cv10-controller-usage-20261213.pdf`，SHA-256 `2dde6eda1f42126f1aecd286c8fb60e9b416ab47b94d9cd7dc8293dba5c214cb`）。
 
 | 文件 | SHA-256 | 说明 |
 | --- | --- | --- |
-| `MonadoCV10-launcher_preview.apk` | `82fa2cf9a174e540c0c696e362863133a531253b41d95dbfb6bed5cd2597e875` | Monado CV10 预览运行时（`org.cv10.monado.out_of_process.launcher_preview`，0.1.4-rc.14/117）当前源码构建；每手设备选择、6DoF 无手柄开关默认开启、Touch 默认路径、中心锐化平滑过渡、手机模型前旋 90°、首页直达 CF20 映射与手机布局、诊断页运行时日志录制与可选日志共享；Android Debug 签名，Broker 选择 Monado CV10 Preview |
+| `MonadoCV10-launcher_preview.apk` | `98e58e91590ebd510d31aba6722cb41bcb12db74a7f9a520b2eaa21f9f5d18b7` | Monado CV10 预览运行时（`org.cv10.monado.out_of_process.launcher_preview`，0.1.4-rc.14/117）当前源码构建；每手设备选择、6DoF 无手柄开关默认开启、Touch 默认路径、中心锐化平滑过渡、手机模型前旋 90°、首页直达 CF20 映射与手机布局、诊断页运行时日志录制与可选日志共享、录制上方截取头显画面按钮；Android Debug 签名，Broker 选择 Monado CV10 Preview |
 | `Wolvic-aosp-arm64-gecko-generic-release-signed.apk` | `b28546cc1ad86d9842d2e076d3de0ba947097901039bdeb190d559e24aac21d8` | Wolvic CV10 分支（含 manifest 包可见性修复），aospArm64GeckoGeneric release；签名 `CN=CV10 Local Release`（`b672d61a…058985`） |
 | `MoonlightXR-cv10-sbs-release.apk` | `c665ebe3011d79eb73d6c382868cb9531fb963f6b0aa5f10bff666d0466aff58` | Moonlight XR 当前源码（`D:\moonlight-android-xr`，HEAD `75d92f25` + SBS/3D 工作树改动 + manifest 包可见性修复）nonRoot release；Android Debug 签名，全新安装需重新配对 PC |
 | `vr-media-player33.apk` | `6a091110059906b955681c88caa988c94b042a79e29139988372203f72c1496e` | vr-media-player APK33 release 版（Godot 4.3，GoZen template_release 库，MediaCodec 硬件解码，异步 seek，补齐预览版运行时包名可见性声明）；签名 `CN=CV10 Local Release`；需要存储访问权限 |

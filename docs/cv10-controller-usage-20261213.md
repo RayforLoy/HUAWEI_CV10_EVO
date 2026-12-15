@@ -5,12 +5,14 @@
 ## 构建与设备
 
 - 运行时：`org.cv10.monado.out_of_process.launcher_preview`，`0.1.4-rc.14`（versionCode 117），arm64-v8a。源码分支 `cv10/rc9-local`（HEAD `50efe03ae`）加本次工作区改动（`Cv10ControllerRoles` 每手设备接口、主菜单复选框、套件追踪门控、prober 同时创建三类设备、虚拟手柄面板关闭态与长按切换、Touch 优先解析、中心锐化平滑过渡）。
-- 安装包 SHA-256：`82fa2cf9a174e540c0c696e362863133a531253b41d95dbfb6bed5cd2597e875`，设备端拉回比对一致。Android Debug 签名，覆盖安装需相同签名。
+- 安装包 SHA-256：`98e58e91590ebd510d31aba6722cb41bcb12db74a7f9a520b2eaa21f9f5d18b7`，设备端拉回比对一致。Android Debug 签名，覆盖安装需相同签名。
 - 设备：XREAL X4000（Beam Pro），ADB 序列号示例 `192.168.0.155:37195`，无线端口会变化，断开时用 `adb mdns services` 重新查找。截图为手机内置屏截屏（1080×2400），时间为 21:26–21:30。
 
 ## 首页入口
 
-Monado CV10 主页「设备」页的 Connection 区集中放了手柄相关入口：Huawei 6DoF 套件、CV10 蓝牙手柄、左右手当前分配、「手机操控 OpenXR 应用」（手柄选项）、「CF20 按键映射」和「手机手柄布局」。后两者原本只在「设置 → 输入」中，现在首页直达，设置页入口保留不变。
+Monado CV10 主页「设备」页的 Connection 区集中放了手柄相关入口：Huawei 6DoF 套件、CV10 蓝牙手柄、左右手当前分配、「手机操控 OpenXR 应用」（手柄选项）、「CF20 按键映射」和「手机手柄布局」。后两者原本只在「设置 → 输入」中，现在首页直达，设置页入口保留不变。录制头显按钮上方还有「截取头显画面」按钮：当前有头显画面时把当前帧保存为图片到相册的 `Monado CV10`（与手机面板上的截图按钮是同一实现），没有可截画面时会提示无画面可截。
+
+![首页设备页顶部，录制头显上方新增截图按钮](../research/evidence/cv10-controller-20261213-screenshot-button.png)
 
 ![CV10 首页设备页](../research/evidence/cv10-controller-20261213-home-device.png)
 
@@ -102,5 +104,5 @@ Monado CV10 主页「设备」页的 Connection 区集中放了手柄相关入�
 
 ## 诊断资料
 
-- 截图：`research/evidence/cv10-controller-20261213-home-device.png`、`cv10-controller-20261213-home-buttons.png`、`cv10-controller-20261213-roles-dialog.png`、`cv10-controller-20261213-cf20-mapping.png`、`cv10-controller-20261213-phone-layout.png`、`cv10-controller-20261213-diagnostics.png`、`cv10-controller-20261213-log-select.png`、`cv10-controller-20261213-log-share.png`。
+- 截图：`research/evidence/cv10-controller-20261213-home-device.png`、`cv10-controller-20261213-home-buttons.png`、`cv10-controller-20261213-roles-dialog.png`、`cv10-controller-20261213-cf20-mapping.png`、`cv10-controller-20261213-phone-layout.png`、`cv10-controller-20261213-screenshot-button.png`、`cv10-controller-20261213-diagnostics.png`、`cv10-controller-20261213-log-select.png`、`cv10-controller-20261213-log-share.png`。
 - 构建日志：`.research/godot43/monado-restore-build.log`（恢复构建）、`monado-touch-default-build*.log`（Touch 解析）、`monado-halo-build*.log`（光晕）。设备端结论以拉回 APK 哈希核对为准。
