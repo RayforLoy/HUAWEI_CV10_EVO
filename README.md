@@ -12,10 +12,10 @@
 | PiliPlus Monado 播放器 | [源码与移植提交](https://github.com/RayforLoy/piliplus_monado)，本地位于 `ports/piliplus_monado` | 在子模块内运行 `python build.py`，产物为 `dist/PiliPlus-CV10.apk` |
 | Pocket XR CV10 | [Build and display integration](https://github.com/RayforLoy/pocket-xr-cv10/blob/codex/cv10-optics/docs/CV10.md)，本地位于 `ports/pocket-xr-cv10` | 在子模块内构建 `org.cv10.pocketxr` |
 | Moonlight XR CV10 串流客户端 | [源码补丁、构建及实机记录](ports/moonlight-xr/README.md)，当前源码位于 `D:\moonlight-android-xr` 工作树 | 构建 `nonRootRelease` 的 arm64-v8a APK。正常退出及重进已使用带卸载修复的 Monado 预览包验证。2026-12-13 的本地构建包内含当前源码的 signed release（SBS/TAB、180/360、鱼眼投影） |
-| Wolvic CV10 浏览器 | 本地位于 `ports/Wolvic_CV10`（分支 `cv10/upstream-main`，HEAD `fadf763f1`） | 本地构建包内的 aospArm64GeckoGeneric signed release，签名 `CN=CV10 Local Release`，覆盖安装需同签名 |
-| vr-media-player | 本地工程位于 `.research/vr-media-player`（Godot 4.3 + GoZen/MediaCodec 硬件解码） | 本地构建包内的 APK32。支持 Mono/Full/Half SBS、Full/Half TAB 及文件名自动识别，需要存储访问权限 |
+| Wolvic CV10 浏览器 | 本地位于 `ports/Wolvic_CV10`（分支 `cv10/upstream-main`，HEAD `cca8e3989`，含 `currentPhoneHand()` / `switchPhone()` AIDL 修复） | 本地构建包内的 aospArm64GeckoGeneric signed release（versionCode 203540149），签名 `CN=CV10 Local Release`，覆盖安装需同签名 |
+| vr-media-player | 本地工程位于 `.research/vr-media-player`（Godot 4.3 + GoZen/MediaCodec 硬件解码） | 本地构建包内的 APK33。支持 Mono/Full/Half SBS、Full/Half TAB 及文件名自动识别，需要存储访问权限 |
 
-2026-12-13 的本地发布包为 `.research/release-cv10-apps/cv10-apps-20261213.zip`（SHA-256 `b6dfc1701f58aba51669934cdff65b6f07cf3fd9c11b5f64a79364338df2e51d`，332,107,640 字节），内含当前构建的 Monado CV10 预览运行时、Wolvic、Moonlight XR、vr-media-player、hello_xr 样例与 Khronos Runtime Broker 六个 APK、使用说明 PDF、`SHA256SUMS.txt` 与安装说明。三个客户端均已补齐 Android 11+ 的 `<queries>` 包可见性声明（Broker 与两个运行时包名），可在普通安卓设备上直接发现运行时。`.research` 是本机工作目录、不随 Git 提交；换机时按上表各行源码重建，或从该压缩包中取出 APK 后核对 SHA-256。手柄选择、手机面板与 6DoF 开关的完整操作说明见 [CV10 手柄选择与手机面板使用说明](docs/cv10-controller-usage-20261213.md)。
+2026-12-20 的本地发布包为 `.research/release-cv10-apps/cv10-apps-20261220.zip`（SHA-256 `989747fb9009f9fc78288d9fc0191736423341e9e88cf1dc5daeb9561e4877e0`，344,293,232 字节），内含当前构建的 Monado CV10 预览运行时、Wolvic、Moonlight XR、vr-media-player、hello_xr 样例与 Khronos Runtime Broker 六个 APK、使用说明 PDF、`SHA256SUMS.txt` 与安装说明。该版新增首页 6DoF Kit 授权按钮、6DoF 套件页第三项纯 3DoF（头部 USB-IMU 3DoF + 双手柄 IMU/按键，无 SLAM）、长按 Home 回正朝向重取、3D Home 图标状态栏，并从长按菜单移除「使用6DoF追踪」按钮；Wolvic 更新到含手机手状态 AIDL 修复的构建。三个客户端均已补齐 Android 11+ 的 `<queries>` 包可见性声明（Broker 与两个运行时包名），可在普通安卓设备上直接发现运行时。`.research` 是本机工作目录、不随 Git 提交；换机时按上表各行源码重建，或从该压缩包中取出 APK 后核对 SHA-256。手柄选择、6DoF 套件、3D Home 状态栏与手机面板的完整操作说明见 [CV10 手柄、6DoF 套件与 3D Home 状态栏使用说明](docs/cv10-controller-usage-20261220.md)。
 
 新电脑运行以下命令，获取主项目及对应版本的子模块。
 

@@ -27,14 +27,14 @@
 
 下载后可在 PowerShell 中运行 `Get-FileHash -Algorithm SHA256 -LiteralPath <下载文件路径>`，与表中的摘要核对。
 
-## 本地构建包（2026-12-13）
+## 本地构建包（2026-12-20）
 
-以下包为本机当前源码的构建产物，不上传 GitHub，仅保存在本机 `.research/release-cv10-apps/`，压缩包内含相同的 `SHA256SUMS.txt` 与说明。压缩包 `cv10-apps-20261213.zip` 的 SHA-256 为 `b6dfc1701f58aba51669934cdff65b6f07cf3fd9c11b5f64a79364338df2e51d`（332,107,640 字节），内含下表六个 APK 与使用说明 PDF（`MonadoCV10-launcher_preview通用安卓说明-cv10-controller-usage-20261213.pdf`，SHA-256 `37ff8d67edb63072142b75d3dede56c26d2396c822a9027a18a8bca1d8df5c11`）。
+以下包为本机当前源码的构建产物，不上传 GitHub，仅保存在本机 `.research/release-cv10-apps/`，压缩包内含相同的 `SHA256SUMS.txt` 与说明。压缩包 `cv10-apps-20261220.zip` 的 SHA-256 为 `989747fb9009f9fc78288d9fc0191736423341e9e88cf1dc5daeb9561e4877e0`（344,293,232 字节），内含下表六个 APK 与使用说明 PDF（`MonadoCV10-launcher_preview通用安卓说明-cv10-controller-usage-20261220.pdf`，SHA-256 `15e399db79dc46eb5973be34cad51105370183639ff6ab021bc4dcc21fd1bec0`）。上一版 `cv10-apps-20261213.zip` 仍保留在同目录作为历史构建。
 
 | 文件 | SHA-256 | 说明 |
 | --- | --- | --- |
-| `MonadoCV10-launcher_preview.apk` | `d56c2ec6f0e65d2555732fedac8d208ff1ce813cb5e28acebe265359bc9239f2` | Monado CV10 预览运行时（`org.cv10.monado.out_of_process.launcher_preview`，0.1.4-rc.14/117）当前源码构建；每手设备选择、6DoF 无手柄开关默认开启、Touch 默认路径、中心锐化平滑过渡、手机模型前旋 90°、首页直达 CF20 映射与手机布局、诊断页运行时日志录制与可选日志共享、套件映射时手机仅保留底部 Dock、长按菜单精简（左右手并排切换并高亮当前手、录制/截屏并排、保留顶部避让与底部退出）、仅 Home 键长按回正（Menu 保持原功能）、上拖回正与长按 Home 等效；Android Debug 签名，Broker 选择 Monado CV10 Preview |
-| `Wolvic-aosp-arm64-gecko-generic-release-signed.apk` | `b28546cc1ad86d9842d2e076d3de0ba947097901039bdeb190d559e24aac21d8` | Wolvic CV10 分支（含 manifest 包可见性修复），aospArm64GeckoGeneric release；签名 `CN=CV10 Local Release`（`b672d61a…058985`） |
+| `MonadoCV10-launcher_preview.apk` | `b2fc0cbc2485d65a759eac117c54aaee6cd608d263f844e85d4251def7de5db4` | Monado CV10 预览运行时（`org.cv10.monado.out_of_process.launcher_preview`，0.1.4-rc.14/117，子模块 `c756583`）；首页 6DoF Kit 授权按钮、套件页第三项纯 3DoF、长按 Home 朝向重取、3D Home 图标状态栏、每手设备选择、Touch 默认路径、中心锐化平滑、手机模型前旋 90°、首页直达 CF20 映射与手机布局、诊断页日志录制与共享；长按菜单已移除「使用6DoF追踪」按钮；Android Debug 签名，Broker 选择 Monado CV10 Preview |
+| `Wolvic-aosp-arm64-gecko-generic-release-signed.apk` | `ba584b1eb165bc4cdd5711c91aced7d0a9ab8c96dffeccff93d3c35e36c8d544` | Wolvic CV10 分支 `cca8e398`（versionCode 203540149，含 manifest 包可见性与 `ICv10PhonePad.currentPhoneHand()` / `switchPhone()` AIDL 修复），aospArm64GeckoGeneric release；签名 `CN=CV10 Local Release`（`b672d61a…058985`） |
 | `MoonlightXR-cv10-sbs-release.apk` | `c665ebe3011d79eb73d6c382868cb9531fb963f6b0aa5f10bff666d0466aff58` | Moonlight XR 当前源码（`D:\moonlight-android-xr`，HEAD `75d92f25` + SBS/3D 工作树改动 + manifest 包可见性修复）nonRoot release；Android Debug 签名，全新安装需重新配对 PC |
 | `vr-media-player33.apk` | `6a091110059906b955681c88caa988c94b042a79e29139988372203f72c1496e` | vr-media-player APK33 release 版（Godot 4.3，GoZen template_release 库，MediaCodec 硬件解码，异步 seek，补齐预览版运行时包名可见性声明）；签名 `CN=CV10 Local Release`；需要存储访问权限 |
 | `hello_xr-OpenGLES-release-1.1.65.apk` | `29ae01ef6a4fea41d67816f7051698f2694ab08ced4c16c02bdd978e62975962` | Khronos 未修改 OpenGL ES hello_xr 样例 1.1.65（`org.khronos.openxr.hello_xr.opengles`），运行时与镜片验证用 |
