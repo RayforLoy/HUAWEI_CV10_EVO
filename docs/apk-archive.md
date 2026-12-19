@@ -29,11 +29,11 @@
 
 ## 本地构建包（2026-12-13）
 
-以下包为本机当前源码的构建产物，不上传 GitHub，仅保存在本机 `.research/release-cv10-apps/`，压缩包内含相同的 `SHA256SUMS.txt` 与说明。压缩包 `cv10-apps-20261213.zip` 的 SHA-256 为 `704e8d780fc49e0db8554ee445c00f9934ee05a01d19d53108d8a812f20b100d`（331,932,243 字节），内含下表六个 APK 与使用说明 PDF（`MonadoCV10-launcher_preview通用安卓说明-cv10-controller-usage-20261213.pdf`，SHA-256 `ef20fc3ca0ab88ac244bfcc52d64d9fa4914e065a3f776ad507c9d083eef6278`）。
+以下包为本机当前源码的构建产物，不上传 GitHub，仅保存在本机 `.research/release-cv10-apps/`，压缩包内含相同的 `SHA256SUMS.txt` 与说明。压缩包 `cv10-apps-20261213.zip` 的 SHA-256 为 `b6dfc1701f58aba51669934cdff65b6f07cf3fd9c11b5f64a79364338df2e51d`（332,107,640 字节），内含下表六个 APK 与使用说明 PDF（`MonadoCV10-launcher_preview通用安卓说明-cv10-controller-usage-20261213.pdf`，SHA-256 `37ff8d67edb63072142b75d3dede56c26d2396c822a9027a18a8bca1d8df5c11`）。
 
 | 文件 | SHA-256 | 说明 |
 | --- | --- | --- |
-| `MonadoCV10-launcher_preview.apk` | `f31b96cc7082d50d4eb362fed57fa6ce43e40ad76db075c3325d347720c66f4a` | Monado CV10 预览运行时（`org.cv10.monado.out_of_process.launcher_preview`，0.1.4-rc.14/117）当前源码构建；每手设备选择、6DoF 无手柄开关默认开启、Touch 默认路径、中心锐化平滑过渡、手机模型前旋 90°、首页直达 CF20 映射与手机布局、诊断页运行时日志录制与可选日志共享、套件映射时手机仅保留底部 Dock、长按菜单精简并含「录制头显/截屏头显」、上拖回正与长按 Home 等效；Android Debug 签名，Broker 选择 Monado CV10 Preview |
+| `MonadoCV10-launcher_preview.apk` | `d56c2ec6f0e65d2555732fedac8d208ff1ce813cb5e28acebe265359bc9239f2` | Monado CV10 预览运行时（`org.cv10.monado.out_of_process.launcher_preview`，0.1.4-rc.14/117）当前源码构建；每手设备选择、6DoF 无手柄开关默认开启、Touch 默认路径、中心锐化平滑过渡、手机模型前旋 90°、首页直达 CF20 映射与手机布局、诊断页运行时日志录制与可选日志共享、套件映射时手机仅保留底部 Dock、长按菜单精简（左右手并排切换并高亮当前手、录制/截屏并排、保留顶部避让与底部退出）、仅 Home 键长按回正（Menu 保持原功能）、上拖回正与长按 Home 等效；Android Debug 签名，Broker 选择 Monado CV10 Preview |
 | `Wolvic-aosp-arm64-gecko-generic-release-signed.apk` | `b28546cc1ad86d9842d2e076d3de0ba947097901039bdeb190d559e24aac21d8` | Wolvic CV10 分支（含 manifest 包可见性修复），aospArm64GeckoGeneric release；签名 `CN=CV10 Local Release`（`b672d61a…058985`） |
 | `MoonlightXR-cv10-sbs-release.apk` | `c665ebe3011d79eb73d6c382868cb9531fb963f6b0aa5f10bff666d0466aff58` | Moonlight XR 当前源码（`D:\moonlight-android-xr`，HEAD `75d92f25` + SBS/3D 工作树改动 + manifest 包可见性修复）nonRoot release；Android Debug 签名，全新安装需重新配对 PC |
 | `vr-media-player33.apk` | `6a091110059906b955681c88caa988c94b042a79e29139988372203f72c1496e` | vr-media-player APK33 release 版（Godot 4.3，GoZen template_release 库，MediaCodec 硬件解码，异步 seek，补齐预览版运行时包名可见性声明）；签名 `CN=CV10 Local Release`；需要存储访问权限 |
