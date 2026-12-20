@@ -90,6 +90,8 @@ adb install -r vr-media-player33.apk
 
 3D Home 里的手柄射线宽度由 2 mm 加粗到 4 mm，命中面板时的光标光斑直径放大到原先的两倍，斜视面板时更容易看清指向。
 
+3D Home 会画出实际的手柄外形：CF20 蓝牙手柄和两只 6DoF 套件手柄都有随运行时分发的模型，握持点为原点、按键朝上，不需要再手动导入 GLB 文件。手机手柄的模型由运行时程序化生成，一直可用。
+
 手机侧在 3D Home 会话中显示控制面板或底部 Dock。未把手机指定为活动手柄时，只保留底部 Dock 与「长按菜单」提示；截屏、录制和手柄操作需要从会话菜单或已指定的手机手柄进行：
 
 ![3D Home 会话中的底部 Dock](../research/evidence/cv10-controller-20261220-3d-home-phone.png)
@@ -143,9 +145,9 @@ adb pull /sdcard/Android/data/org.cv10.monado.out_of_process.launcher_preview/fi
 
 ## 七、版本与校验
 
-- 运行时：`org.cv10.monado.out_of_process.launcher_preview`，`0.1.4-rc.17`（versionCode 120），arm64-v8a。
-- 运行时 APK SHA-256：`f33778b896ab89b1c1edeb04e638cd2dece3fd39af862e0f650951427c87353e`。
-- Monado 子模块提交：`7c3168d153ee607815dbe75a747c51fb19deadda`（标签 `v0.1.4-rc.17`）。
+- 运行时：`org.cv10.monado.out_of_process.launcher_preview`，`0.1.4-rc.18`（versionCode 120），arm64-v8a。
+- 运行时 APK SHA-256：`84fdeae85c1f4f40cf5c37a5241da2cc32f761b82e734ed4bfba31ce308e9e03`。
+- Monado 子模块提交：`956b06890fabec51d8e782c2bd87f9aae1728b68`（标签 `v0.1.4-rc.18`）。
 - Wolvic 提交：`cca8e3989962959d026b858b09602994f96e78f5`，versionCode `203540149`，签名仍为 `CN=CV10 Local Release`。
 - 发布包完整校验值见同目录 `SHA256SUMS.txt`。
 

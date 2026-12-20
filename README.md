@@ -2,20 +2,20 @@
 
 项目目标是在 Galaxy Z Fold7 上运行标准 OpenXR 应用，由 HUAWEI VR Glass CV10 显示独立双目画面并提供头部 3DoF。Fold7 上未经修改的 Khronos `hello_xr` 已通过双眼镜片实拍、立体视差和眼镜姿态验证。当前使用定制运行时 **Monado CV10**。
 
-[Monado CV10 整合预发布 v0.1.4-rc.17](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.17) · [稳定版 v0.1.3](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.3) · [Windows 连接线工具（主项目 v0.1.1）](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/v0.1.1) · [跨电脑接手指南](AGENTS.md)
+[Monado CV10 整合预发布 v0.1.4-rc.18](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.18) · [稳定版 v0.1.3](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.3) · [Windows 连接线工具（主项目 v0.1.1）](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/v0.1.1) · [跨电脑接手指南](AGENTS.md)
 
 ## Android 源码与安装包
 
 | 项目 | 源码及构建 | 安装包 |
 | --- | --- | --- |
-| Monado CV10 运行时 | [当前源码及构建说明](https://github.com/RayforLoy/Monado_CV10/blob/main/README.md)，本地位于 `ports/Monado_CV10` | [整合预发布 ARM APK](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.17)，在 Broker 选择 **Monado CV10**（`org.cv10.monado.out_of_process.launcher_preview`） |
+| Monado CV10 运行时 | [当前源码及构建说明](https://github.com/RayforLoy/Monado_CV10/blob/main/README.md)，本地位于 `ports/Monado_CV10` | [整合预发布 ARM APK](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.18)，在 Broker 选择 **Monado CV10**（`org.cv10.monado.out_of_process.launcher_preview`） |
 | PiliPlus Monado 播放器 | [源码与移植提交](https://github.com/RayforLoy/piliplus_monado)，本地位于 `ports/piliplus_monado` | 在子模块内运行 `python build.py`，产物为 `dist/PiliPlus-CV10.apk` |
 | Pocket XR CV10 | [Build and display integration](https://github.com/RayforLoy/pocket-xr-cv10/blob/codex/cv10-optics/docs/CV10.md)，本地位于 `ports/pocket-xr-cv10` | 在子模块内构建 `org.cv10.pocketxr` |
 | Moonlight XR CV10 串流客户端 | [源码补丁、构建及实机记录](ports/moonlight-xr/README.md)，当前源码位于 `D:\moonlight-android-xr` 工作树 | 构建 `nonRootRelease` 的 arm64-v8a APK。正常退出及重进已使用带卸载修复的 Monado 预览包验证。2026-12-13 的本地构建包内含当前源码的 signed release（SBS/TAB、180/360、鱼眼投影） |
 | Wolvic CV10 浏览器 | 本地位于 `ports/Wolvic_CV10`（分支 `cv10/upstream-main`，HEAD `cca8e3989`，含 `currentPhoneHand()` / `switchPhone()` AIDL 修复） | 本地构建包内的 aospArm64GeckoGeneric signed release（versionCode 203540149），签名 `CN=CV10 Local Release`，覆盖安装需同签名 |
 | vr-media-player | 本地工程位于 `.research/vr-media-player`（Godot 4.3 + GoZen/MediaCodec 硬件解码） | 本地构建包内的 APK33。支持 Mono/Full/Half SBS、Full/Half TAB 及文件名自动识别，需要存储访问权限 |
 
-2026-12-20 的本地发布包为 `.research/release-cv10-apps/cv10-apps-20261220-rc17.zip`（SHA-256 `90f09e3b4ce418bd6fa9d7964bb79d25a2fd08eb4d3395d380737efb806defd4`，320,850,707 字节），内含当前构建的 Monado CV10 预览运行时（rc.17）、上一版 rc.16 运行时、Wolvic、Moonlight XR、vr-media-player、hello_xr 样例与 Khronos Runtime Broker 八个 APK、带截图与安装/使用教程的使用说明 PDF、`SHA256SUMS.txt` 与安装说明。rc.17 让 CF20 的初始位姿朝前：CF20 第一次给出可用姿态即读取当前头显朝向作为基准，射线初始指向用户正在看的方向，与 3D Home 锚定当前头部朝向一致，保存过的校准偏航只在头显姿态未到达时兜底；3D Home 射线由 2 mm 加粗到 4 mm，光标光斑直径放大两倍；原生 OpenXR 版本串随标签更新为 v0.1.4-rc.17。6DoF 光学融合路径未改动。此前版本还包含手机模拟手柄换手时 CF20 不跟随的问题修复、首页 6DoF Kit 授权按钮、6DoF 套件页第三项纯 3DoF（头部 USB-IMU 3DoF + 双手柄 IMU/按键，无 SLAM）、长按 Home 回正朝向重取、3D Home 图标状态栏，并从长按菜单移除「使用6DoF追踪」按钮；Wolvic 更新到含手机手状态 AIDL 修复的构建。三个客户端均已补齐 Android 11+ 的 `<queries>` 包可见性声明（Broker 与两个运行时包名），可在普通安卓设备上直接发现运行时。`.research` 是本机工作目录、不随 Git 提交；换机时按上表各行源码重建，或从该压缩包中取出 APK 后核对 SHA-256。手柄选择、6DoF 套件、3D Home 状态栏与手机面板的完整操作说明见 [CV10 手柄、6DoF 套件与 3D Home 状态栏使用说明](docs/cv10-controller-usage-20261220.md)。
+2026-12-20 的本地发布包为 `.research/release-cv10-apps/cv10-apps-20261220-rc18.zip`（SHA-256 `49ea5b15edf423cddce7f5d9dd052f2ef1601aca20de92450481e0de0a796d09`，322,122,032 字节），内含当前构建的 Monado CV10 预览运行时（rc.18）、上一版 rc.17 运行时、Wolvic、Moonlight XR、vr-media-player、hello_xr 样例与 Khronos Runtime Broker 十个 APK、带截图与安装/使用教程的使用说明 PDF、`SHA256SUMS.txt` 与安装说明。rc.18 补上了 3D Home 缺失的 CF20 模型：此前正式构建从未把控制器模型传给 CMake，运行时拿不到 CF20 资产，服务端在枚举阶段把该渲染模型静默剔除，3D Home 因此只画得出手机模型；现在随包分发握持点对齐的 CF20 模型与 6DoF 套件的左右握持坐标模型，`scripts/build-cv10-apks.ps1` 默认把它们内嵌进构建产物，用户不再需要手动导入 GLB 文件（需要不含模型的构建时给脚本加 `-NoEmbeddedModels`），原生 OpenXR 版本串随标签更新为 v0.1.4-rc.18，6DoF 光学融合路径未改动。此前版本还包含 CF20 初始位姿朝前（第一次给出可用姿态即读取当前头显朝向作为基准，射线初始指向用户正在看的方向，与 3D Home 锚定当前头部朝向一致，保存过的校准偏航只在头显姿态未到达时兜底）、3D Home 射线由 2 mm 加粗到 4 mm 与光斑直径放大两倍、手机模拟手柄换手时 CF20 不跟随的问题修复、首页 6DoF Kit 授权按钮、6DoF 套件页第三项纯 3DoF（头部 USB-IMU 3DoF + 双手柄 IMU/按键，无 SLAM）、长按 Home 回正朝向重取、3D Home 图标状态栏，并从长按菜单移除「使用6DoF追踪」按钮；Wolvic 更新到含手机手状态 AIDL 修复的构建。三个客户端均已补齐 Android 11+ 的 `<queries>` 包可见性声明（Broker 与两个运行时包名），可在普通安卓设备上直接发现运行时。`.research` 是本机工作目录、不随 Git 提交；换机时按上表各行源码重建，或从该压缩包中取出 APK 后核对 SHA-256。手柄选择、6DoF 套件、3D Home 状态栏与手机面板的完整操作说明见 [CV10 手柄、6DoF 套件与 3D Home 状态栏使用说明](docs/cv10-controller-usage-20261220.md)。
 
 新电脑运行以下命令，获取主项目及对应版本的子模块。
 
