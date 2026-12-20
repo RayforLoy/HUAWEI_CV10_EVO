@@ -44,6 +44,8 @@ adb install -r vr-media-player33.apk
 
 在首页点击「OpenXR 手柄映射」，左手和右手分别可选 **自动 / 关闭 / 手机 / CF20 / Huawei 6DoF 套件**。预览行会实时显示当前组合，点「保存」生效。
 
+保存映射或两个 6DoF 开关后，如果 6DoF Kit 已经在 Tracking，正在运行的定位不会自动切换路由：请先在套件页点「停止当前定位」再重新开始，或重启应用（重新进入首页）让 6DoF Kit 用新映射重新启动。映射保存后首页「连接状态」下的预览行会立即更新，但日志里的路由要以重启后的 `tracking route` 行为准。
+
 ![OpenXR 手柄映射对话框](../research/evidence/cv10-controller-20261220-roles-dialog.png)
 
 | 情况 | 行为 |
@@ -55,6 +57,22 @@ adb install -r vr-media-player33.apk
 手机面板长按菜单的「手机手柄：左手 | 右手」与首页的每手设备选择是同一套分配：切换手机所在的手时，CF20 会跟着换到另一只手，不会被丢弃或与手机抢同一只手。CF20 的按键映射（Touch 的 A/B 与 X/Y）跟随它当前所在的手。
 
 对话框下方的「头部 6DoF 追踪（套件 SLAM）」与「套件手柄报告 6DoF（关闭则用 3DoF 模拟手臂）」两个复选框，与 6DoF 套件页的三种模式是同一组设置，任一处修改都会同步写回另一处。长按菜单中的同名切换按钮已移除。会话内连接、断开、交换设备以及报告过期（250 ms）仍通过 OpenXR 交互配置变化通知客户端。
+
+### 连接 CF20 蓝牙手柄
+
+在首页「设备」页点击「CF20 蓝牙手柄」进入配对页（「设置 → 手柄与输入 → CV10 蓝牙手柄」打开的是同一页面）。页面顶部是蓝牙地址输入框，下面依次是扫描、配对、Android 系统配对、链路诊断与停用按钮：
+
+![CF20 蓝牙手柄配对页](../research/evidence/cv10-controller-20261220-cf20-page.png)
+
+1. 确认手机蓝牙已打开，按一下 Home 键唤醒 CF20 手柄。
+2. 点「SCAN FOR CF20」。首次使用按系统提示允许「附近设备 / 蓝牙」权限（Android 11 及以下为位置权限）；扫描持续约 15 秒。
+3. 在结果列表点选你的手柄，地址会自动填入输入框。可识别名称前缀 `HUAWEI CF20`、`Huawei Controller`、`Testmotion`，或广播 CF20 私有服务的设备；也可以直接手动输入 `XX:XX:XX:XX:XX:XX` 格式的蓝牙地址。
+4. 点「PAIR AND USE · 配对并选用」。下方状态显示手柄报告、电量与按键数据即连接成功；地址会保存，之后新建 OpenXR 会话时自动连接。
+5. 直连失败时点「PAIR IN ANDROID · Android 系统配对」，在系统弹窗确认配对（等提示「已配对」）后，再点「PAIR AND USE · 配对并选用」。
+6. 点「CF20 LINK AND CALIBRATION · 连接与校准诊断」可查看链路状态、报告频率、原始包、四元数、按键、触控与电量，用来确认手柄是否在线。
+7. 不再使用 CF20 时点「DISABLE CONTROLLER · 停用」会清除已保存的地址，重启 OpenXR 会话后生效。
+8. 首次连接时把手柄前端沿视线水平指向前方。使用中想调整正前方，面向目标、手柄前指，长按 Home 约 1 秒即可回正；在 3D 启动器内会同时回正菜单与指针。
+9. 要在 OpenXR 应用中使用 CF20，还要在首页「OpenXR 手柄映射」把对应手设为 **CF20** 或 **自动**（默认自动时 CF20 接入后占右手、手机占左手；手机固定到一手时 CF20 自动换到另一只手）。如果两手都固定为 Huawei 6DoF 套件，CF20 不会参与。
 
 ### CF20 按键映射与手机布局
 
@@ -148,6 +166,8 @@ adb pull /sdcard/Android/data/org.cv10.monado.out_of_process.launcher_preview/fi
 ```
 
 日志属于运行时服务进程，不包含第三方应用进程内部日志；卸载运行时会删除这些文件，取证前先导出。
+
+双手都映射到 Huawei 6DoF 套件并重启定位后，可用 `Cv10HandSdkProbe` 与 `Cv10TrackingPerf` 确认官方手柄光学追踪：出现 `official hand pose queries=… results=… left=tracked right=tracked`、`hand_result_hz` 约 40–170 表示原厂 HandSDK 正在输出双手 6DoF 位姿；某手停在 `imu`（`hand_state=255`）表示该手柄当前未被摄像头捕捉，只回退到 IMU 姿态。仅看首页映射行不足以判断路由已切换。
 
 ## 七、版本与校验
 
