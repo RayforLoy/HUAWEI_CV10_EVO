@@ -4,14 +4,13 @@
 
 ## 接手工作树
 
-当前协作分支为 `codex/cv10-phase1`。在仓库根目录运行以下命令，核对本机分支、未提交工作、与远端的差距，以及发布标签对应的源码。首次检出和初始化子模块参见 [README](README.md#android-源码与安装包)。
+主项目的 `main` 固定 Monado CV10 v0.1.4-rc.11、PiliPlus CV10 RC6 和 CV10 Spatial Desk 1.6.33。在仓库根目录运行以下命令，核对未提交工作、与远端的差距以及各子模块提交。[发布版本及 Fold7 复测](docs/fold7-rc11-handoff-20261201.md) · [首次检出和初始化子模块](README.md#android-源码与安装包)
 
 ```powershell
 git fetch origin --tags
 git status --short --branch
-git log --oneline --left-right HEAD...origin/codex/cv10-phase1
-git log -1 --oneline v0.1.1
-git ls-tree HEAD ports/Monado_CV10
+git log --oneline --left-right HEAD...origin/main
+git ls-tree HEAD ports/Monado_CV10 ports/piliplus_monado ports/pocket-xr-cv10
 git -C ports/Monado_CV10 describe --tags --always
 ```
 
@@ -27,16 +26,18 @@ git -C ports/Monado_CV10 describe --tags --always
 
 ## 设备与验收
 
+手机与 CF20 同时使用时，在「设置 → 手柄与输入 → 手机手柄与左右手」核对角色。默认手机左、CF20 右，手机单独使用时为右手。手机手柄音量栏旁可长按菜单切换竖屏手柄或横屏 Xbox 界面，按需开始或停止录屏。[双手柄历史验收](docs/fold7-dual-controller.md)
+
 1. 用 `adb devices -l` 找出当前 Fold7 的序列号。另一部 P40 Pro+ 可能同时在线，所有手机操作使用 `adb -s $serial …`。Fold7 可通过无线 ADB 观察，三星 DeX 外接显示器选择「已镜像」。可用普通 C-C 直连。原厂线的成功配置为用户已刷 2 A 测试固件的线盒、外接 5 V / 2 A，先接辅助供电，再接已解锁的手机。
-2. Broker 选择 **Monado CV10**（`org.cv10.monado.out_of_process`）。官方 Monado 可共存。以未经修改的 Khronos OpenGLES `hello_xr` 测试；样例 APK 的 SHA-256 为 `29ae01ef6a4fea41d67816f7051698f2694ab08ced4c16c02bdd978e62975962`。确认 USB 访问已允许、OpenXR 会话进入 FOCUSED，再分别拍摄左右镜片。
-3. 测手机独立高刷时，在手机上启动 Shizuku，通过其「已授权应用」逐项确认 **Monado CV10** 开关，并在 Monado 菜单启用独立 120 Hz。保持旧 ADB 会话提频脚本关闭。记录手机主屏活动模式、眼镜面板模式和眼镜图层不同呈现时间戳的频率。这三项典型读数分别为 120 Hz、90 Hz、约 90 次/秒。按返回键退出后核验系统最低刷新率恢复原值。[重连实测](research/evidence/fold7-cv10-shizuku-reconnect.json)
-4. 黑屏或帧率异常时可从以下只读命令开始。通过 SurfaceFlinger 的显示名称和图层列表查当前 ID，每次插拔都可能改变逻辑显示 ID。此次已验证手机端重启 Shizuku 后重新提频；完整的「拔线 → 重启 Shizuku → 接线 → 打开样例」仍待一轮独立记录。
+2. 使用本轮 APK 时，Broker 选择 **Monado CV10**（`org.cv10.monado.out_of_process.launcher_preview`）。官方 Monado 可共存。以未经修改的 Khronos OpenGLES `hello_xr` 测试；样例 APK 的 SHA-256 为 `29ae01ef6a4fea41d67816f7051698f2694ab08ced4c16c02bdd978e62975962`。确认 USB 访问已允许、OpenXR 会话进入 FOCUSED，再分别拍摄左右镜片。
+3. 测手机高刷时，在「设备 → 系统服务」选择仅会话高刷，并授权 Shizuku。记录手机主屏活动模式、眼镜面板模式与眼镜图层实际呈现频率，三项典型读数分别为 120 Hz、90 Hz、约 90 次/秒。会话高刷与音频路由在进入和退出时使用 Shizuku，运行期间由 Android 保持。若退出时 Shizuku 已关闭，重新启动它后核验恢复值。[实测与操作说明](docs/fold7-rc10-handoff-20261201.md#fold7-实测)
+4. 黑屏或帧率异常时先在兼容性检查中分开核对 USB 与 DP，再用以下只读命令获取显示及刷新率数据。通过 SurfaceFlinger 的显示名称和图层列表查当前 ID，每次插拔都可能改变逻辑显示 ID。
 
 ```powershell
 adb -s $serial shell dumpsys SurfaceFlinger --display-id
 adb -s $serial shell cmd display get-active-mode 0
 adb -s $serial shell settings get system min_refresh_rate
-adb -s $serial logcat -d -s Cv10RefreshLease MonadoCV10
+adb -s $serial logcat -d -s Cv10RefreshLease Cv10AudioRoute Cv10VrRecording MonadoCV10
 ```
 
 ## 原厂线与发布
