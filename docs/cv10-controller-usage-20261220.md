@@ -118,6 +118,8 @@ adb install -r vr-media-player33.apk
 
 CF20 第一次给出可用姿态时也会读取当前头显朝向，射线初始就指向用户正在看的方向，不必先长按 Home 才回正。读到的朝向在下次回正前保持不变；此前保存过的 CF20 校准偏航只在头显姿态尚未到达的短时间内兜底，不再顶替实时朝向，因为保存下来的方位属于保存那一刻的头显姿态。
 
+在 Wolvic 等 OpenXR 应用里长按 Home 时，整个 XR 画面会按当前头部姿态重新朝向面部（含俯仰与翻滚），仰躺看天花板时画面会转到脸的正前方，即允许躺卧模式，与 Oculus 长按 Home 一致；不再只绕竖直轴旋转。
+
 ### 3D Home 状态栏说明
 
 - 状态栏在图标旁显示电量百分比（手机、左右套件手柄、CF20），读不到时显示 `--`。
@@ -147,9 +149,9 @@ adb pull /sdcard/Android/data/org.cv10.monado.out_of_process.launcher_preview/fi
 
 ## 七、版本与校验
 
-- 运行时：`org.cv10.monado.out_of_process.launcher_preview`，`0.1.4-rc.22`（versionCode 124），arm64-v8a。
-- 运行时 APK SHA-256：`ac234bd8f88212d8c256ef33a436260f816384beac740b026e5b2cdc14bca8c6`。
-- Monado 子模块提交：`a5232d45b`（标签 `v0.1.4-rc.22`）。
+- 运行时：`org.cv10.monado.out_of_process.launcher_preview`，`0.1.4-rc.23`（versionCode 125），arm64-v8a。
+- 运行时 APK SHA-256：`7512375875e314e36b90133557087e9c57ce448bb223a09741230a2f1ead5eb3`。
+- Monado 子模块提交：`0b909474a`（标签 `v0.1.4-rc.23`）。
 - Wolvic 提交：`cca8e3989962959d026b858b09602994f96e78f5`，versionCode `203540149`，签名仍为 `CN=CV10 Local Release`。
 - 发布包完整校验值见同目录 `SHA256SUMS.txt`。
 

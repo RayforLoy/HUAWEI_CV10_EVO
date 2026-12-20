@@ -2,20 +2,20 @@
 
 项目目标是在 Galaxy Z Fold7 上运行标准 OpenXR 应用，由 HUAWEI VR Glass CV10 显示独立双目画面并提供头部 3DoF。Fold7 上未经修改的 Khronos `hello_xr` 已通过双眼镜片实拍、立体视差和眼镜姿态验证。当前使用定制运行时 **Monado CV10**。
 
-[Monado CV10 整合预发布 v0.1.4-rc.22](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.22) · [稳定版 v0.1.3](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.3) · [Windows 连接线工具（主项目 v0.1.1）](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/v0.1.1) · [跨电脑接手指南](AGENTS.md)
+[Monado CV10 整合预发布 v0.1.4-rc.23](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.23) · [稳定版 v0.1.3](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.3) · [Windows 连接线工具（主项目 v0.1.1）](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/v0.1.1) · [跨电脑接手指南](AGENTS.md)
 
 ## Android 源码与安装包
 
 | 项目 | 源码及构建 | 安装包 |
 | --- | --- | --- |
-| Monado CV10 运行时 | [当前源码及构建说明](https://github.com/RayforLoy/Monado_CV10/blob/main/README.md)，本地位于 `ports/Monado_CV10` | [整合预发布 ARM APK](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.22)，在 Broker 选择 **Monado CV10**（`org.cv10.monado.out_of_process.launcher_preview`） |
+| Monado CV10 运行时 | [当前源码及构建说明](https://github.com/RayforLoy/Monado_CV10/blob/main/README.md)，本地位于 `ports/Monado_CV10` | [整合预发布 ARM APK](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.23)，在 Broker 选择 **Monado CV10**（`org.cv10.monado.out_of_process.launcher_preview`） |
 | PiliPlus Monado 播放器 | [源码与移植提交](https://github.com/RayforLoy/piliplus_monado)，本地位于 `ports/piliplus_monado` | 在子模块内运行 `python build.py`，产物为 `dist/PiliPlus-CV10.apk` |
 | Pocket XR CV10 | [Build and display integration](https://github.com/RayforLoy/pocket-xr-cv10/blob/codex/cv10-optics/docs/CV10.md)，本地位于 `ports/pocket-xr-cv10` | 在子模块内构建 `org.cv10.pocketxr` |
 | Moonlight XR CV10 串流客户端 | [源码补丁、构建及实机记录](ports/moonlight-xr/README.md)，当前源码位于 `D:\moonlight-android-xr` 工作树 | 构建 `nonRootRelease` 的 arm64-v8a APK。正常退出及重进已使用带卸载修复的 Monado 预览包验证。2026-12-13 的本地构建包内含当前源码的 signed release（SBS/TAB、180/360、鱼眼投影） |
 | Wolvic CV10 浏览器 | 本地位于 `ports/Wolvic_CV10`（分支 `cv10/upstream-main`，HEAD `cca8e3989`，含 `currentPhoneHand()` / `switchPhone()` AIDL 修复） | 本地构建包内的 aospArm64GeckoGeneric signed release（versionCode 203540149），签名 `CN=CV10 Local Release`，覆盖安装需同签名 |
 | vr-media-player | 本地工程位于 `.research/vr-media-player`（Godot 4.3 + GoZen/MediaCodec 硬件解码） | 本地构建包内的 APK33。支持 Mono/Full/Half SBS、Full/Half TAB 及文件名自动识别，需要存储访问权限 |
 
-2026-12-20 的本地发布包为 `.research/release-cv10-apps/cv10-apps-20261220-rc22.zip`（SHA-256 `6f4c57872d5ee855267dc3185c8db600370e1ed13230ce0c2ff9dc2d61d6c246`，434,826,219 字节），内含当前构建的 Monado CV10 预览运行时（rc.22）、上一版 rc.18 运行时、Wolvic、Moonlight XR、vr-media-player、hello_xr 样例与 Khronos Runtime Broker 九个 APK、带截图与安装/使用教程的使用说明 PDF、`SHA256SUMS.txt` 与安装说明。rc.22 恢复头部 6DoF 与官方双手柄光学 6DoF：升级后旧版自动写回的纯 3DoF 路由不再把头部留在 USB-IMU 回退，APK 内置原厂 HandSDK 与 SNPE 模型（首次使用自动解包），套件页第一种模式直接启动官方头部 SLAM 与双手柄光学追踪；同时修正 6DoF 套件手柄摇杆方向为 OpenXR / Oculus 1:1（右正、上正），手机手柄与 CF20 轴向不变，套件页保持原有三种模式。此前 rc.18 补上 3D Home 缺失的 CF20 与 6DoF 套件手柄渲染模型（`scripts/build-cv10-apks.ps1` 默认内嵌，需要不含模型的构建时加 `-NoEmbeddedModels`）。`.research` 是本机工作目录、不随 Git 提交；换机时按上表各行源码重建，或从该压缩包中取出 APK 后核对 SHA-256。手柄选择、6DoF 套件、3D Home 状态栏与手机面板的完整操作说明见 [CV10 手柄、6DoF 套件与 3D Home 状态栏使用说明](docs/cv10-controller-usage-20261220.md)，手柄渲染模型的来源与核对方法见 [CV10 手柄渲染模型资产来源](docs/cv10-controller-models.md)。
+2026-12-20 的本地发布包为 `.research/release-cv10-apps/cv10-apps-20261220-rc23.zip`（SHA-256 `5a79f59c219fb12ab647cc0f06b78efd4fc4c0241c3db890debce96cfa31bf35`，469,384,209 字节），内含当前构建的 Monado CV10 预览运行时（rc.23）、上一版 rc.22 运行时、Wolvic、Moonlight XR、vr-media-player、hello_xr 样例与 Khronos Runtime Broker 共七个 APK、带截图与安装/使用教程的使用说明 PDF、`SHA256SUMS.txt` 与安装说明。rc.23 修正在 Wolvic 等 OpenXR 应用里长按 Home 时只绕竖直轴旋转的问题：整个 XR 画面改为按当前头部姿态朝向面部（含俯仰与翻滚），仰躺时画面出现在脸的正前方，即允许躺卧模式，与 Oculus 长按 Home 一致。此前 rc.22 恢复头部 6DoF 与官方双手柄光学 6DoF：升级后旧版自动写回的纯 3DoF 路由不再把头部留在 USB-IMU 回退，APK 内置原厂 HandSDK 与 SNPE 模型（首次使用自动解包），套件页第一种模式直接启动官方头部 SLAM 与双手柄光学追踪；同时修正 6DoF 套件手柄摇杆方向为 OpenXR / Oculus 1:1（右正、上正），手机手柄与 CF20 轴向不变，套件页保持原有三种模式。此前 rc.18 补上 3D Home 缺失的 CF20 与 6DoF 套件手柄渲染模型（`scripts/build-cv10-apks.ps1` 默认内嵌，需要不含模型的构建时加 `-NoEmbeddedModels`）。`.research` 是本机工作目录、不随 Git 提交；换机时按上表各行源码重建，或从该压缩包中取出 APK 后核对 SHA-256。手柄选择、6DoF 套件、3D Home 状态栏与手机面板的完整操作说明见 [CV10 手柄、6DoF 套件与 3D Home 状态栏使用说明](docs/cv10-controller-usage-20261220.md)，手柄渲染模型的来源与核对方法见 [CV10 手柄渲染模型资产来源](docs/cv10-controller-models.md)。
 
 新电脑运行以下命令，获取主项目及对应版本的子模块。
 
