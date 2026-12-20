@@ -88,6 +88,8 @@ adb install -r vr-media-player33.apk
 
 在首页「应用」页点击「打开 3D 启动器」进入 3D Home。3D Home 顶部状态栏改为图标样式：去掉分界线和深色条带，依次显示手机、左套件手柄、右套件手柄与 CF20 的图标和电池档位；手机充电时显示闪电图标。左右手柄使用 Meta XR 同款轮廓图标，电池档位图标同样来自 Meta XR 状态栏。
 
+3D Home 里的手柄射线宽度由 2 mm 加粗到 4 mm，命中面板时的光标光斑直径放大到原先的两倍，斜视面板时更容易看清指向。
+
 手机侧在 3D Home 会话中显示控制面板或底部 Dock。未把手机指定为活动手柄时，只保留底部 Dock 与「长按菜单」提示；截屏、录制和手柄操作需要从会话菜单或已指定的手机手柄进行：
 
 ![3D Home 会话中的底部 Dock](../research/evidence/cv10-controller-20261220-3d-home-phone.png)
@@ -109,6 +111,8 @@ adb install -r vr-media-player33.apk
 ### 回正
 
 6DoF 套件手柄和 3DoF 手柄长按 Home 时，运行时会重新读取当前头显朝向并重置射线与模型方向。头显转到左边后再回正，射线会指向当前正前方，不会继续偏右。手机面板上拖停 2 秒与长按 Home 等效；Menu 键保持原功能，不触发回正。
+
+CF20 第一次给出可用姿态时也会读取当前头显朝向，射线初始就指向用户正在看的方向，不必先长按 Home 才回正。读到的朝向在下次回正前保持不变；此前保存过的 CF20 校准偏航只在头显姿态尚未到达的短时间内兜底，不再顶替实时朝向，因为保存下来的方位属于保存那一刻的头显姿态。
 
 ### 3D Home 状态栏说明
 
@@ -139,9 +143,9 @@ adb pull /sdcard/Android/data/org.cv10.monado.out_of_process.launcher_preview/fi
 
 ## 七、版本与校验
 
-- 运行时：`org.cv10.monado.out_of_process.launcher_preview`，`0.1.4-rc.16`（versionCode 119），arm64-v8a。
-- 运行时 APK SHA-256：`f710c3b7895d6694aa0e1df1560199c2df30867bafab4221189c95824ce45777`。
-- Monado 子模块提交：`2c214b2e4f6cdec5826cc4ed76ca37e7e6d5e5b9`（标签 `v0.1.4-rc.16`）。
+- 运行时：`org.cv10.monado.out_of_process.launcher_preview`，`0.1.4-rc.17`（versionCode 120），arm64-v8a。
+- 运行时 APK SHA-256：`f33778b896ab89b1c1edeb04e638cd2dece3fd39af862e0f650951427c87353e`。
+- Monado 子模块提交：`7c3168d153ee607815dbe75a747c51fb19deadda`（标签 `v0.1.4-rc.17`）。
 - Wolvic 提交：`cca8e3989962959d026b858b09602994f96e78f5`，versionCode `203540149`，签名仍为 `CN=CV10 Local Release`。
 - 发布包完整校验值见同目录 `SHA256SUMS.txt`。
 
