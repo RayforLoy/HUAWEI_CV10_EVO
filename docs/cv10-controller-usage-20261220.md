@@ -80,6 +80,8 @@ adb install -r vr-media-player33.apk
 | 官方 HUAWEI · 头部 6DoF + 双手柄 3DoF 模拟手臂 | 官方 6DoF | 3DoF 人工手臂 |
 | 纯 3DoF · 头部 3DoF + 双手柄 3DoF | USB IMU 3DoF | 套件手柄 IMU/按键 3DoF |
 
+第一种模式所需的原厂手柄追踪模块（HandSDK 与 SNPE 模型）已随 APK 分发，首次启动官方 6DoF 时自动解包，无需再手动导入。套件手柄摇杆按 OpenXR / Oculus Touch 约定输出（右正、上正）；手机手柄与 CF20 的轴向保持原样。
+
 纯 3DoF 模式不启动 SLAM，不读取相机位姿。UVC 流会保持提交但每一帧都丢弃；这只是定位固件给手柄 IMU 供时钟的条件，不产生 6DoF 位姿。日志中可确认：`pure 3DoF HID left=true right=true`、`readHand hidFresh=true hand6Dof=false`、`CV10 tracking path: 3DoF USB-IMU fallback`。
 
 切换模式前请先退出 VR 应用并停止当前定位。页面下方还提供模拟手臂高度微调、USB/相机设备刷新、HID 采样、套件校准和实时头显 SLAM 诊断入口。
@@ -145,9 +147,9 @@ adb pull /sdcard/Android/data/org.cv10.monado.out_of_process.launcher_preview/fi
 
 ## 七、版本与校验
 
-- 运行时：`org.cv10.monado.out_of_process.launcher_preview`，`0.1.4-rc.18`（versionCode 120），arm64-v8a。
-- 运行时 APK SHA-256：`84fdeae85c1f4f40cf5c37a5241da2cc32f761b82e734ed4bfba31ce308e9e03`。
-- Monado 子模块提交：`956b06890fabec51d8e782c2bd87f9aae1728b68`（标签 `v0.1.4-rc.18`）。
+- 运行时：`org.cv10.monado.out_of_process.launcher_preview`，`0.1.4-rc.22`（versionCode 124），arm64-v8a。
+- 运行时 APK SHA-256：`ac234bd8f88212d8c256ef33a436260f816384beac740b026e5b2cdc14bca8c6`。
+- Monado 子模块提交：`a5232d45b`（标签 `v0.1.4-rc.22`）。
 - Wolvic 提交：`cca8e3989962959d026b858b09602994f96e78f5`，versionCode `203540149`，签名仍为 `CN=CV10 Local Release`。
 - 发布包完整校验值见同目录 `SHA256SUMS.txt`。
 
