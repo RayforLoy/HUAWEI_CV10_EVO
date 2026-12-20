@@ -29,7 +29,7 @@
 
 ## 本地构建包（2026-12-20）
 
-以下包为本机当前源码的构建产物，不上传 GitHub，仅保存在本机 `.research/release-cv10-apps/`，压缩包内含相同的 `SHA256SUMS.txt` 与说明。压缩包 `cv10-apps-20261220.zip` 的 SHA-256 为 `989747fb9009f9fc78288d9fc0191736423341e9e88cf1dc5daeb9561e4877e0`（344,293,232 字节），内含下表六个 APK 与使用说明 PDF（`MonadoCV10-launcher_preview通用安卓说明-cv10-controller-usage-20261220.pdf`，SHA-256 `15e399db79dc46eb5973be34cad51105370183639ff6ab021bc4dcc21fd1bec0`）。上一版 `cv10-apps-20261213.zip` 仍保留在同目录作为历史构建。
+以下包为本机当前源码的构建产物，不上传 GitHub，仅保存在本机 `.research/release-cv10-apps/`，压缩包内含相同的 `SHA256SUMS.txt` 与说明。压缩包 `cv10-apps-20261220.zip` 的 SHA-256 为 `389b94919723b249d05a5a0dd211a89bd6b0e9472941626fefc11f181583cfa6`（345,476,474 字节），内含下表六个 APK 与带截图、安装和使用教程的使用说明 PDF（`MonadoCV10-launcher_preview通用安卓说明-cv10-controller-usage-20261220.pdf`，SHA-256 `3cc5b068a2b393662c981b1ac52b654fc95a9e81aa9600aad9d03ac1b71209c4`）。上一版 `cv10-apps-20261213.zip` 仍保留在同目录作为历史构建。
 
 | 文件 | SHA-256 | 说明 |
 | --- | --- | --- |
