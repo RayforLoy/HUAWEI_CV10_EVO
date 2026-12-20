@@ -29,7 +29,7 @@
 
 ## 本地构建包（2026-12-20）
 
-以下包为本机当前源码的构建产物，不上传 GitHub，仅保存在本机 `.research/release-cv10-apps/`，压缩包内含相同的 `SHA256SUMS.txt` 与说明。最新压缩包 `cv10-apps-20261220-rc22.zip` 的 SHA-256 为 `c2b03ee967b365875ef6a722b15a81c30c38465d3144142c6f8f84c3b4d1c0e4`（434,823,069 字节），内含下表十个 APK 与带截图、安装和使用教程的使用说明 PDF（`MonadoCV10-launcher_preview通用安卓说明-cv10-controller-usage-20261220.pdf`，SHA-256 `9038efc82fd20a91624a7c5dac90dc3a5fad09be205529b68fa7328d4cec4055`）。上一版 `cv10-apps-20261220-rc18.zip`（SHA-256 `49ea5b15edf423cddce7f5d9dd052f2ef1601aca20de92450481e0de0a796d09`，322,122,032 字节）仍保留在同目录作为历史构建，`cv10-apps-20261220-rc16.zip`、`cv10-apps-20261220.zip` 与 `cv10-apps-20261213.zip` 为更早的构建。rc.18 运行时内嵌的 CF20 与 6DoF 套件手柄模型源自华为官方 APK 的 `libopenxr_monado-full.so`，提取与核对方法见 [CV10 手柄渲染模型资产来源](cv10-controller-models.md)。
+以下包为本机当前源码的构建产物，不上传 GitHub，仅保存在本机 `.research/release-cv10-apps/`，压缩包内含相同的 `SHA256SUMS.txt` 与说明。最新压缩包 `cv10-apps-20261220-rc22.zip` 的 SHA-256 为 `6f4c57872d5ee855267dc3185c8db600370e1ed13230ce0c2ff9dc2d61d6c246`（434,826,219 字节），内含下表十个 APK 与带截图、安装和使用教程的使用说明 PDF（`MonadoCV10-launcher_preview通用安卓说明-cv10-controller-usage-20261220.pdf`，SHA-256 `acd03e2108de90dd5b4ac1bc085adb9497a52ffee9a3faa34465ebe26fc284e3`）。上一版 `cv10-apps-20261220-rc18.zip`（SHA-256 `49ea5b15edf423cddce7f5d9dd052f2ef1601aca20de92450481e0de0a796d09`，322,122,032 字节）仍保留在同目录作为历史构建，`cv10-apps-20261220-rc16.zip`、`cv10-apps-20261220.zip` 与 `cv10-apps-20261213.zip` 为更早的构建。rc.18 运行时内嵌的 CF20 与 6DoF 套件手柄模型源自华为官方 APK 的 `libopenxr_monado-full.so`，提取与核对方法见 [CV10 手柄渲染模型资产来源](cv10-controller-models.md)。
 
 | 文件 | SHA-256 | 说明 |
 | --- | --- | --- |
