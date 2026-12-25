@@ -18,10 +18,10 @@ git -C ports/Monado_CV10 describe --tags --always
 
 ## 在新电脑上复现
 
-- **直接安装**　Monado CV10 v0.1.4-rc.11 提供含 CF20、原厂 6DoF 模型及定位资源的 ARM64 完整版。用 `Get-FileHash <文件> -Algorithm SHA256` 与发布附件核对。覆盖安装已有运行时需要相同签名。[完整版与摘要](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.11) · [应用、Windows 线盒工具与固件](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/cv10-fold7-20261201.1)
-- **验证整合功能**　首次启动会进入兼容性检查，之后可从「设置 → 诊断」打开。通过「设备」页选择 Broker 中的 **Monado CV10**，授权 USB 并核对协商输出。首页提供音频输出和头显录屏，使用中可从手机手柄长按菜单录制。真机 6DoF 需要定位套件、设备标定以及经校验的厂商资源。[本轮实测范围](docs/fold7-rc10-handoff-20261201.md#fold7-实测)
-- **构建 Monado**　更新干净工作树后运行 `git submodule update --init --recursive`。ARM64 预览包使用 `-Pcv10Abi=arm64-v8a -Pcv10LauncherPreview=true`。完整版另外提供手柄模型及定位资源。[完整版构建参数](docs/fold7-rc10-handoff-20261201.md#重新构建)
-- **移植其他应用**　可复用仓库内的 [OpenXR 移植流程](.agents/skills/cv10-openxr-port/SKILL.md)。[Globalka](ports/globalka/README.md) 已实测手机和 Windows 桌面投屏。[PiliPlus RC6](https://github.com/RayforLoy/piliplus_monado/releases/tag/cv10-monado-rc6-20261201)分别提供 Android 10–14 和 Android 15+ 的 ARM64 包，Fold7 使用 Android 15+ 包。
+- **直接安装**　Fold7 使用 [Monado CV10 v0.1.3](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.3) 的 arm64-v8a APK。Windows x64 连接线工具在[主项目 v0.1.1](https://github.com/RayforLoy/HUAWEI_CV10_EVO/releases/tag/v0.1.1)。用 `Get-FileHash <文件> -Algorithm SHA256` 与各自发布页核对。覆盖安装已有运行时需要相同签名。
+- **验证整合功能**　安装 [Monado CV10 v0.1.4-rc.23](https://github.com/RayforLoy/Monado_CV10/releases/tag/v0.1.4-rc.23)，在 Broker 选择 **Monado CV10 Preview**。同一个 APK 提供启动器、Pocket XR 外显、CF20、6DoF 套件和软件瞳距入口，并随包分发 CF20 与 6DoF 套件手柄的渲染模型，3D Home 无需手动导入即可画出。[整合验收与原厂对照](docs/cv10-unified-runtime.md)
+- **构建 Monado**　更新干净工作树后运行 `git submodule update --init --recursive`，再按 [v0.1.3 构建说明](https://github.com/RayforLoy/Monado_CV10/blob/v0.1.3/README.md)构建。历史补丁和验证记录位于 `ports/Monado_CV10/history/`。
+- **移植其他应用**：可复用仓库内的 [OpenXR 移植流程](.agents/skills/cv10-openxr-port/SKILL.md)。[Globalka](ports/globalka/README.md) 已实测手机和 Windows 桌面投屏；[PiliPlus](https://github.com/RayforLoy/piliplus_monado/blob/de31798f68501b75c96977e9f64dbaf61944119a/README.md) 已验证手机端播放，仍待其自身的镜片与头动验收。
 - **本地资料**：`.research/` 是本机构建、日志和厂商样本的工作目录，`resources/` 为 Git 忽略的临时收件目录，整理后保持为空。固件与烧录工具、文档、APK 附件和其余工具按 [README 归档规则](README.md#资料归档与发布规则)存放。新电脑上需另外准备所需上游源码、SDK 或样本；目录名和 ADB 序列号以当前机器为准。
 
 ## 设备与验收
@@ -47,3 +47,9 @@ Fold7 接原厂线后可从手机桌面启动原版 `hello_xr`。记录接线、
 Windows 连接线工具面向单独接入电脑的原厂手机线。早期对照使用原厂 C9.52.6 和 C9.49.6，均在 Fold7 复现黑屏，回刷后断电双读与原备份一致。后续 2 A 镜像仍可报告原版本字段，交接时应另记线盒使用的镜像及其来源。详见[连接线实测](docs/cable.md)、[头显固件研究](docs/firmware-resource-analysis.md)及[早期手机、电脑与镜片对照](docs/cv10-original-cable-overnight-20261126.md)。
 
 发布时把标签固定到已推送的提交。运行时与诊断工具的版本发布核对包名、签名和附件 SHA-256。单独的 APK 资料归档按 [README 规则](README.md#资料归档与发布规则)发布提取包和群共享包，按 MD5 去重并记录 SHA-256。其余本地厂商样本按固件索引留存。
+
+## 文本编码规则
+
+- 含中文或其他非 ASCII 文本的源码、文档和配置，只能通过 UTF-8 文件读写工具直接编辑。
+- 禁止用 PowerShell here-string、管道、`Set-Content`、命令替换或控制台重定向写入非 ASCII 内容；这些路径曾把中文转成 `?`/乱码。
+- PowerShell 仅用于 ASCII 命令、构建和 ADB。需要批量处理含中文的文件时，使用文件工具或显式 UTF-8 的脚本文件，并在写入后核对原文。

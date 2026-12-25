@@ -218,3 +218,23 @@ Android `VrConfiguration::GetValue` 从对象的 `+0x850` 复制出 `0x1c38` 字
 选择双手与头显模式时，运行时读取三组 HID 校准并启动两个原厂跟踪模块。双手惯性分别使用报文计算出的设备时间。双目先进入头显 SLAM，下一帧到达时再按上一帧的原始设备时间查询头显位姿并送入手柄模块。应用以定位器时钟偏移映射视觉位姿，按键保留各自的 HID 到达时间。左右手以 `khr/simple_controller` 使用与头显同一跟踪原点。在按键或位姿过期时清除对应状态。原厂 SDK 在手柄输出上另做用户偏航和平面原点重置，Monado 使用 OpenXR 的空间管理。
 
 Fold7 待验收外接 Y8、定位器 HID、HiAI 模型加载、图像和惯性时钟及三个 OpenXR 设备的有效位姿。Windows 离线结果验证调用边界和数据布局，输入为无特征空白图。
+
+
+## PC 控制器模型与 OpenXR 射线
+
+原厂 PC 助手 11.0.0.105 的 render model JSON 位于：
+
+| 手柄 | 文件 SHA-256 |
+| --- | --- |
+| 左：`steamVRDriver/huaweiVR/resources/rendermodels/huawei_controller_left/huawei_controller_left.json` | `8d4de502440da989eb6df194ea57dfca48a937c98d6e82bc4e91eff81b7ae504` |
+| 右：`steamVRDriver/huaweiVR/resources/rendermodels/huawei_controller_right/huawei_controller_right.json` | `97943abe121f69e3dab7e4f31dbe22fbdc4bab99b0c4add94a6639da0df57e3` |
+
+两个文件都给出 `base.rotate_xyz = [-0.4, -180, 0]`。左手的射线组件是 `tip`，位置 `[0, -0.039, -0.007]`、旋转 `[-39.4, 0, 0]`；右手使用 `openxr_aim`，位置 `[-0.007, -0.03894766, 0.00949694]`、旋转同为 `[-39.4, 0, 0]`。右手 `openxr_grip` 是 `[-0.007, -0.00182941, 0.1019482]`、旋转 `[20.6, 0, 0]`。
+
+对用户提供的原厂 `华为 vr sdk sever 3.5.0.82.apk` 做了 DEX 静态分析，SHA-256 为 `e0af366239d1c9c8ad384651a3173dfdfccac9ba221768f4db6c5349101d1444`，包名为 `com.huawei.hvrsdkserverapp`。`ArvrRuntimeModuleManager.getLeftCtrlPos/getRightCtrlPos` 调用 `updateInfoNative` 后调整平面高度和手侧偏移；`updatePosture` 将 native 给出的 `move[]/quat[]` 逐项复制到 `Posture`。`ThirdPartyController.getData` 再把 `quat[0..3]` 映射为 `wxyz`、`move[0..2]` 映射为 `xyz`，`VrControllerManager.getData` 原样传给控制器数据数组。Java 层没有额外的姿态旋转或轴重排。Native `updateInfoNative` 与调用前的 fused pose 生成仍未完整反编译，因此不把 Java 数据布局当作 native 坐标算法的完整证明。
+
+PC 官方模型的 `base.rotate_xyz = [-0.4, -180, 0]` 和左右射线组件 pitch `-39.4°` 已对照。用户实测指出手柄模型方向正确，额外应用共享 base 180° 会把模型颠倒；当前运行时保留 Android SDK 的手柄姿态和世界坐标，不对共享手柄姿态额外旋转。射线使用原手柄方向（pitch 0°）并保留官方 tip/openxr_aim 的位置偏移，让射线从 A/B/Home 按键面法线方向发出。3DoF 模拟手高度修复保留。
+
+运行时路径核查：纯 3DoF aim 分支将射线方向设为手柄朝向，再调用 `cv10_controller_aim_apply(..., 0°)`；后者只偏移射线起点，不旋转方向。6DoF aim 分支也仅使用组件位置，不加 pitch。头部航向对齐属于输入空间校准。此前误加的共享 180° 旋转已移除。
+
+2026-12-17 Debug APK 已构建并覆盖安装到 X4000（`192.168.0.155:5555`），版本 `0.1.4-rc.14`，SHA-256 为 `5d0aeace714ac5c4c1186b9b42a25e1aecf6bcdec047c4ef78dc10b7e71d438c`。此前版本的 3 秒右柄短测确认模型方向恢复、射线从按键面朝外；本版新增长按菜单中的红色“退出当前应用”按钮，用户确认退出返回 3D Home，控制器 Home 短按也已实测进入 3D Home。
