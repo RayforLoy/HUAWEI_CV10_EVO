@@ -28,7 +28,7 @@ index bb9a2c0..f437d34 100644
 -            // This fork ships under its own applicationId, so the unofficial
 -            // suffix upstream asks forks to keep is no longer needed.
 -            resValue "string", "app_label", "Moonlight XR"
-+            resValue "string", "app_label", "Moonlight XR CV10"
++            resValue "string", "app_label", "Moonlight XR Stereo"
              resValue "string", "app_label_root", "Moonlight XR (Root)"
  
              if (canSign) {
