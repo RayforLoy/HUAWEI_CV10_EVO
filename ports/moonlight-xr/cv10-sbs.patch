@@ -2965,7 +2965,7 @@ index 9061dab8af6ad9140ded92d1b71dfc88e84f1d00..370889df7ac17628c3683f8c25982c4d
  int panelUp(XrCtx* ctx);
  XrPosef exitPromptPose(XrCtx* ctx, float* outWidth, float* outHeight);
 diff --git a/app/src/main/jni/xr-renderer/xr_session.c b/app/src/main/jni/xr-renderer/xr_session.c
-index 461afcb5da6e801de432f4b56e310a62d6a29d63..5055d56300e9ead17a259b54d248d108a3c0df94 100644
+index 461afcb5da6e801de432f4b56e310a62d6a29d63..20761e290287638f427d8fbb3d4421544593612f 100644
 --- a/app/src/main/jni/xr-renderer/xr_session.c
 +++ b/app/src/main/jni/xr-renderer/xr_session.c
 @@ -599,17 +599,16 @@ static int initSwapchain(XrCtx* ctx) {
@@ -2990,7 +2990,7 @@ index 461afcb5da6e801de432f4b56e310a62d6a29d63..5055d56300e9ead17a259b54d248d108
           (long long)ctx->swapchainFormat, ctx->swapchainImageCount, ctx->stereoMode);
  
      // The stream is worth more than the stats, so carry on without it
-@@ -625,6 +624,103 @@ static int initSwapchain(XrCtx* ctx) {
+@@ -625,6 +624,104 @@ static int initSwapchain(XrCtx* ctx) {
      return 1;
  }
  
@@ -3075,7 +3075,8 @@ index 461afcb5da6e801de432f4b56e310a62d6a29d63..5055d56300e9ead17a259b54d248d108
 +        ctx->panoOriginValid = 0;
 +    }
 +    if (viewChanged || layoutChanged) {
-+        ctx->placementValid = 0;
++        // The screen keeps its distance, width and curve. Only its height
++        // follows the new layout's aspect.
 +        // A sample queued for the old packing must not crop the new picture.
 +        ctx->ambiDetectPending = 0;
 +        ctx->ambiBarCounter = 0;
@@ -3094,7 +3095,7 @@ index 461afcb5da6e801de432f4b56e310a62d6a29d63..5055d56300e9ead17a259b54d248d108
  // The frame loop ends for a reason of the runtime's, which Java hands on to
  // the activity so the stream ends with it. The first reason is the one kept.
  static void runtimeEnded(XrCtx* ctx, const char* what, XrResult res) {
-@@ -705,6 +801,9 @@ static void pollEvents(XrCtx* ctx) {
+@@ -705,6 +802,9 @@ static void pollEvents(XrCtx* ctx) {
                          (XrEventDataReferenceSpaceChangePending*)&event;
                  if (change->referenceSpaceType == XR_REFERENCE_SPACE_TYPE_LOCAL) {
                      recentreScreen(ctx);
@@ -3104,7 +3105,7 @@ index 461afcb5da6e801de432f4b56e310a62d6a29d63..5055d56300e9ead17a259b54d248d108
                      // The head jumps in the space when the change lands, which
                      // head aim must not read as a turn. The change time can
                      // come back as 0 or ahead of when it really lands, so a
-@@ -789,6 +888,7 @@ static void destroyCtx(JNIEnv* env, XrCtx* ctx) {
+@@ -789,6 +889,7 @@ static void destroyCtx(JNIEnv* env, XrCtx* ctx) {
  
      // Same for the room, whose resources only exist at all if a frame ever ran
      // with it on
@@ -3112,7 +3113,7 @@ index 461afcb5da6e801de432f4b56e310a62d6a29d63..5055d56300e9ead17a259b54d248d108
      glDeleteFramebuffers(1, &ctx->roomFbo);
      glDeleteRenderbuffers(1, &ctx->roomDepthBuffer);
      glDeleteBuffers(1, &ctx->roomVertexBuffer);
-@@ -900,8 +1000,11 @@ static void destroyCtx(JNIEnv* env, XrCtx* ctx) {
+@@ -900,8 +1001,11 @@ static void destroyCtx(JNIEnv* env, XrCtx* ctx) {
  JNIEXPORT jlong JNICALL
  Java_com_limelight_binding_video_XrRenderer_nativeInit(JNIEnv* env, jobject thiz,
                                                         jobject activity, jint width, jint height,
@@ -3126,7 +3127,7 @@ index 461afcb5da6e801de432f4b56e310a62d6a29d63..5055d56300e9ead17a259b54d248d108
                                                         jint convergence, jint depthScale,
                                                         jboolean handTracking, jint sharpenMode,
                                                         jint supersampleMode,
-@@ -909,12 +1012,37 @@ Java_com_limelight_binding_video_XrRenderer_nativeInit(JNIEnv* env, jobject thiz
+@@ -909,12 +1013,37 @@ Java_com_limelight_binding_video_XrRenderer_nativeInit(JNIEnv* env, jobject thiz
                                                         jint ambiLevel, jboolean roomLight,
                                                         jint envResTier, jboolean rateNotices) {
      XrCtx* ctx = calloc(1, sizeof(XrCtx));
@@ -3165,7 +3166,7 @@ index 461afcb5da6e801de432f4b56e310a62d6a29d63..5055d56300e9ead17a259b54d248d108
      // The display is asked for a rate to match
      ctx->streamFps = fps;
      ctx->perfLevel = PERF_LEVEL_SUSTAINED_HIGH;
-@@ -922,10 +1050,17 @@ Java_com_limelight_binding_video_XrRenderer_nativeInit(JNIEnv* env, jobject thiz
+@@ -922,10 +1051,17 @@ Java_com_limelight_binding_video_XrRenderer_nativeInit(JNIEnv* env, jobject thiz
      ctx->depthRateSetting = DEPTH_RATE_DEFAULT;
      depthGovernorStart(&ctx->depthGov, DEPTH_RATE_DEFAULT);
      ctx->stereoMode = stereoMode;

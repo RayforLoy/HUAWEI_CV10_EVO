@@ -28,7 +28,7 @@ Set-Content -Encoding ascii "$source/local.properties" "sdk.dir=$sdk"
 
 未配置 `keystore.properties` 时，输出为 `app/build/outputs/apk/nonRoot/release/app-nonRoot-release-unsigned.apk`。用 `zipalign -P 16 -f 4` 对齐，再用 `apksigner sign` 签名。覆盖安装时保留自己的签名证书。APK 中的 Moonlight 和第三方组件许可证沿用上游源码。
 
-2026-12-26 在 Windows 上验证：两个补丁依次应用到干净的 `c5f4d08` 检出，得到的源码树与 `D:\moonlight-android-xr` 提交 `6d81f379` 加包名改动一致，并完成 `assembleNonRootRelease`（`org.cv10.moonlightxr`，仅 `arm64-v8a`）。同一源码的 `testNonRootDebugUnitTest` 共 470 项全部通过，桌面 C 测试全部通过，release Lint 无错误。上游 0.5 没有更新版本号，APK 仍显示 `12.1-xr0.4.3`（31407）。0.5 版尚未在头显上实测，下文的实机记录来自 0.4.3 版。
+2026-12-26 在 Windows 上验证：两个补丁依次应用到干净的 `c5f4d08` 检出，得到的源码树与 `D:\moonlight-android-xr` 提交 `182a1f93` 加包名改动一致，并完成 `assembleNonRootRelease`（`org.cv10.moonlightxr`，仅 `arm64-v8a`）。同一源码的 `testNonRootDebugUnitTest` 共 470 项全部通过，桌面 C 测试全部通过，release Lint 无错误。上游 0.5 没有更新版本号，APK 仍显示 `12.1-xr0.4.3`（31407）。0.5 版尚未在头显上实测，下文的实机记录来自 0.4.3 版。
 
 `cv10-sbs.patch` 是相对「`c5f4d08` 加 `cv10.patch`」的完整功能补丁（63 个文件），两者都改动 `app/build.gradle`，必须先应用 `cv10.patch`。内容包括 Full/Half SBS、Full/Half TAB、红蓝/红青立体、180/360 全景与等距圆柱/鱼眼投影、CV10 的 `<queries>` 包可见性声明和 X4000 机型判定。
 
