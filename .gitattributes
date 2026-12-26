@@ -2,3 +2,5 @@
 /docs/reference/** -text -whitespace
 /firmware_update/official/** -text -whitespace
 /research/evidence/pc-original-*.txt -whitespace
+# git apply needs these byte for byte.
+/ports/moonlight-xr/*.patch -text -whitespace

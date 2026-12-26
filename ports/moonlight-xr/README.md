@@ -6,7 +6,7 @@
 
 ## 源码与构建
 
-补丁基于 Gilleece Moonlight XR v0.4.3 的 [源码提交 `75d92f2`](https://github.com/Gilleece/moonlight-android-xr/tree/75d92f2559a91c92a68f05f14fc472b7284cc034)。`nonRoot` 构建限 `arm64-v8a`，包名为 `org.cv10.moonlightxr`，可和上游 APK 同时安装。上游对照发行包 SHA-256 为 `acb2221aff323b4da23e5acb04667797dc2043bd1e6895e1a2eb44119c4a1f99`。[上游发行页](https://github.com/Gilleece/moonlight-android-xr/releases/tag/v0.4)
+补丁基于 Gilleece Moonlight XR 0.5 的 [源码提交 `c5f4d08`](https://github.com/Gilleece/moonlight-android-xr/tree/c5f4d08ada037f067820322160ed6cac21f7974f)。`nonRoot` 构建限 `arm64-v8a`，包名为 `org.cv10.moonlightxr`，可和上游 APK 同时安装。早期实机对照所用的上游 v0.4 发行包 SHA-256 为 `acb2221aff323b4da23e5acb04667797dc2043bd1e6895e1a2eb44119c4a1f99`。[上游发行页](https://github.com/Gilleece/moonlight-android-xr/releases/tag/v0.4)
 
 从本仓库根目录执行下列 PowerShell 命令。用 JDK 17 或兼容的新版 JDK，安装 Android Platform 37、Build Tools 36.0.0、Platform Tools 和 NDK `29.0.14206865`。项目自带 Gradle 9.7.1 Wrapper。
 
@@ -15,7 +15,7 @@ $source = '.research/moonlight-xr-build'
 $patch = (Resolve-Path 'ports/moonlight-xr/cv10.patch').Path
 $sbsPatch = (Resolve-Path 'ports/moonlight-xr/cv10-sbs.patch').Path
 git clone https://github.com/Gilleece/moonlight-android-xr.git $source
-git -C $source checkout --detach 75d92f2559a91c92a68f05f14fc472b7284cc034
+git -C $source checkout --detach c5f4d08ada037f067820322160ed6cac21f7974f
 git -C $source submodule update --init --recursive
 git -C $source apply --check $patch
 git -C $source apply $patch
@@ -28,9 +28,11 @@ Set-Content -Encoding ascii "$source/local.properties" "sdk.dir=$sdk"
 
 未配置 `keystore.properties` 时，输出为 `app/build/outputs/apk/nonRoot/release/app-nonRoot-release-unsigned.apk`。用 `zipalign -P 16 -f 4` 对齐，再用 `apksigner sign` 签名。覆盖安装时保留自己的签名证书。APK 中的 Moonlight 和第三方组件许可证沿用上游源码。
 
-本轮在 Windows 上用 JBR 25.0.3 完成 release 构建及 Lint。`testNonRootDebugUnitTest` 的 48 个测试套件共通过 335 项。开发签名 APK 版本为 `12.1-xr0.4.3`（31407），SHA-256 为 `581e973086ef5a2a378a542c2d87d32a8d768dc078e9723868f1131948fbaf39`。签名、16 KiB 原生库对齐、包名及仅含 `arm64-v8a` 已核对。DEX 检查确认上游对照 APK 缺少该方法，CV10 APK 包含该方法。
+2026-12-26 在 Windows 上验证：两个补丁依次应用到干净的 `c5f4d08` 检出，得到的源码树与 `D:\moonlight-android-xr` 提交 `6d81f379` 加包名改动一致，并完成 `assembleNonRootRelease`（`org.cv10.moonlightxr`，仅 `arm64-v8a`）。同一源码的 `testNonRootDebugUnitTest` 共 470 项全部通过，桌面 C 测试全部通过，release Lint 无错误。上游 0.5 没有更新版本号，APK 仍显示 `12.1-xr0.4.3`（31407）。0.5 版尚未在头显上实测，下文的实机记录来自 0.4.3 版。
 
-`cv10-sbs.patch` 是同一基线 `75d92f2` 上的完整功能补丁（72 个文件）：视频布局增加 Full/Half SBS 与 Full/Half TAB，视图增加 180/360 全景与等距圆柱/鱼眼双投影（含鱼眼 360 的逐眼分割合成），并包含深度估计 3D 模式、X4000 机型判定与 Gen1 性能档等工作树改动。它与上面的兼容性小补丁没有重叠文件，按顺序叠加。会话内的显示模式在齿轮设置中切换：View（Screen/180/360）、Projection（Equirectangular/Fisheye）、Layout（Mono/Full SBS/Half SBS/Full TAB/Half TAB 等）。
+`cv10-sbs.patch` 是相对「`c5f4d08` 加 `cv10.patch`」的完整功能补丁（63 个文件），两者都改动 `app/build.gradle`，必须先应用 `cv10.patch`。内容包括 Full/Half SBS、Full/Half TAB、红蓝/红青立体、180/360 全景与等距圆柱/鱼眼投影、CV10 的 `<queries>` 包可见性声明和 X4000 机型判定。
+
+会话内在设置面板的「视频」页切换：「3D 格式」与「视图」常驻，「单眼尺寸」「眼镜」「镜头」「交换左右眼」「镜头视角」仅在适用时出现。全宽或半宽按串流画面比例自动选择，画面拉伸时用「单眼尺寸」更正。上游放在「实时 3D 模式」里的 SBS 与上下格式已移到这里。
 
 ## 兼容性修复
 
